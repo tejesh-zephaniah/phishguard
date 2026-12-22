@@ -786,26 +786,49 @@
 
   renderHistory();
 
-  // Rich fluid 2D background cursor glow (lerped for smooth liquid motion, strictly behind content)
+  // Flowing, velocity-morphing 2D background glow (strictly behind cards & text)
   const glow = document.createElement('div');
   glow.className = 'cursor-glow';
+  const blobA = document.createElement('div');
+  blobA.className = 'glow-blob glow-blob-a';
+  const blobB = document.createElement('div');
+  blobB.className = 'glow-blob glow-blob-b';
+  glow.append(blobB, blobA);
   document.body.prepend(glow);
-  let targetX = -400, targetY = -400, curX = -400, curY = -400, rafId = null;
-  function updateGlow() {
-    curX += (targetX - curX) * 0.16;
-    curY += (targetY - curY) * 0.16;
-    glow.style.setProperty('--cx', `${curX.toFixed(1)}px`);
-    glow.style.setProperty('--cy', `${curY.toFixed(1)}px`);
-    if (Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
-      rafId = requestAnimationFrame(updateGlow);
-    } else {
-      rafId = null;
-    }
+
+  let targetX = window.innerWidth * 0.65;
+  let targetY = window.innerHeight * 0.35;
+  let ax = targetX, ay = targetY, bx = targetX, by = targetY;
+
+  function animateFlowingGlow(t) {
+    const prevAx = ax, prevAy = ay;
+    ax += (targetX - ax) * 0.09;
+    ay += (targetY - ay) * 0.09;
+    bx += (targetX - bx) * 0.045;
+    by += (targetY - by) * 0.045;
+
+    const vx = ax - prevAx;
+    const vy = ay - prevAy;
+    const speed = Math.min(28, Math.hypot(vx, vy));
+    const angle = Math.atan2(vy, vx) * (180 / Math.PI);
+    const stretch = 1 + speed * 0.022;
+    const squash = Math.max(0.74, 1 - speed * 0.009);
+    const breathe = 1 + Math.sin(t * 0.0018) * 0.08;
+
+    blobA.style.transform =
+      `translate3d(${(ax - 170).toFixed(1)}px, ${(ay - 120).toFixed(1)}px, 0) ` +
+      `rotate(${angle.toFixed(1)}deg) scale(${(stretch * breathe).toFixed(3)}, ${(squash * breathe).toFixed(3)})`;
+    blobB.style.transform =
+      `translate3d(${(bx - 220).toFixed(1)}px, ${(by - 150).toFixed(1)}px, 0) ` +
+      `rotate(${(angle * 0.6 + Math.sin(t * 0.001) * 18).toFixed(1)}deg) scale(${(1.06 - Math.cos(t * 0.0015) * 0.07).toFixed(3)})`;
+
+    requestAnimationFrame(animateFlowingGlow);
   }
+  requestAnimationFrame(animateFlowingGlow);
+
   window.addEventListener('pointermove', (e) => {
     targetX = e.clientX;
     targetY = e.clientY;
-    if (!rafId) rafId = requestAnimationFrame(updateGlow);
   }, { passive: true });
 
   // Subtle scroll-reveal transitions

@@ -35,11 +35,26 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background:
-    radial-gradient(70px circle at var(--cx, -400px) var(--cy, -400px), rgba(110, 255, 206, 0.32), transparent 70%),
-    radial-gradient(170px circle at var(--cx, -400px) var(--cy, -400px), rgba(52, 211, 153, 0.2), rgba(16, 185, 129, 0.08) 55%, transparent 80%),
-    radial-gradient(290px circle at var(--cx, -400px) var(--cy, -400px), rgba(56, 189, 248, 0.1), transparent 75%);
-  will-change: background;
+  overflow: hidden;
+}
+.glow-blob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  filter: blur(55px);
+  will-change: transform;
+  transform: translate3d(-500px, -500px, 0);
+}
+.glow-blob-a {
+  width: 340px;
+  height: 240px;
+  background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.28), rgba(16, 185, 129, 0.1) 55%, transparent 78%);
+}
+.glow-blob-b {
+  width: 440px;
+  height: 300px;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.18), rgba(10, 132, 255, 0.08) 55%, transparent 80%);
 }
 @media (hover: none) { .cursor-glow { display: none; } }
 
