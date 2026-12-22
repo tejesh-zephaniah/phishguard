@@ -824,17 +824,22 @@
              void main() {
                vec2 uv = gl_FragCoord.xy / u_res;
                float aspect = u_res.x / max(1.0, u_res.y);
-               vec2 p = vec2((uv.x - u_mouse.x) * aspect, uv.y - u_mouse.y);
-               float swirl = sin(p.x * 5.2 + u_time * 1.4) * cos(p.y * 5.2 - u_time * 1.1) * 0.065;
-               vec2 warped = p + vec2(swirl, -swirl) - u_vel * 2.2;
-               float d1 = length(warped);
-               float d2 = length(p + vec2(sin(u_time * 0.7) * 0.14, cos(u_time * 0.6) * 0.14));
-               float g1 = exp(-d1 * d1 * 5.8);
-               float g2 = exp(-d2 * d2 * 2.8);
-               vec3 emerald = vec3(0.20, 0.83, 0.60);
-               vec3 sky = vec3(0.18, 0.62, 0.98);
-               vec3 col = emerald * g1 * 0.58 + sky * g2 * 0.32;
-               float alpha = clamp(g1 * 0.58 + g2 * 0.30, 0.0, 0.68);
+               vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
+               vec2 m = vec2((u_mouse.x - 0.5) * aspect, u_mouse.y - 0.5);
+               vec2 delta = p - m;
+               float dist = length(delta);
+
+               // Domain-warped fluid ribbons that bend & ripple around the cursor (no bright spotlight)
+               float pull = exp(-dist * 2.2);
+               vec2 flow = p - delta * pull * 0.28 - u_vel * pull * 1.4;
+               float w1 = sin(flow.x * 3.1 + u_time * 0.45 + cos(flow.y * 2.4 - u_time * 0.35));
+               float w2 = cos(flow.y * 3.4 - u_time * 0.38 + sin(flow.x * 2.8 + u_time * 0.3));
+               float fluid = smoothstep(-0.2, 0.9, (w1 + w2) * 0.5);
+
+               vec3 emerald = vec3(0.14, 0.72, 0.52);
+               vec3 sky = vec3(0.12, 0.48, 0.88);
+               vec3 col = mix(sky, emerald, fluid) * (0.14 + pull * 0.14);
+               float alpha = clamp(fluid * 0.16 + pull * 0.08, 0.0, 0.24);
                gl_FragColor = vec4(col, alpha);
              }`
           )

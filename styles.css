@@ -96,16 +96,16 @@ p { color: var(--muted); }
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  opacity: 0.14;
+  opacity: 0.18;
   background-image: linear-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px),
                     linear-gradient(90deg, rgba(148, 163, 184, 0.28) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, black 35%, transparent 100%);
-  animation: gridRhythm 9s ease-in-out infinite alternate;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, black 35%, transparent 100%);
+  animation: gridRhythm 10s ease-in-out infinite alternate;
 }
 @keyframes gridRhythm {
-  0% { opacity: 0.1; transform: translateY(0); }
-  100% { opacity: 0.2; transform: translateY(10px); }
+  0% { opacity: 0.13; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0.24; transform: translate3d(-12px, 14px, 0); }
 }
 
 .nav {
