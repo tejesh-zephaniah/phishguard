@@ -7,9 +7,9 @@
   const HISTORY_KEY = 'phishguard_recent_v1';
 
   const colors = {
-    Low: '#8bf2cd',
-    Medium: '#f0c777',
-    High: '#f397a0'
+    Low: '#30d158',
+    Medium: '#ffd60a',
+    High: '#ff453a'
   };
 
   const I18N = {

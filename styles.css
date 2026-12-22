@@ -1,18 +1,18 @@
 :root {
   color-scheme: dark;
-  --bg: #09121c;
-  --bg-elevated: #0e1a27;
-  --ink: #edf5f8;
-  --muted: #9aaab9;
-  --mint: #8bf2cd;
-  --amber: #f0c777;
-  --rose: #f397a0;
-  --violet: #c5b6ef;
-  --blue: #91c8ed;
-  --border: rgba(183, 217, 230, 0.13);
-  --border-strong: rgba(183, 217, 230, 0.24);
-  --glass: linear-gradient(130deg, rgba(34, 53, 66, 0.68), rgba(17, 30, 44, 0.78));
-  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #000000;
+  --bg-elevated: #161618;
+  --ink: #f5f5f7;
+  --muted: #86868b;
+  --mint: #2997ff;
+  --amber: #ffd60a;
+  --rose: #ff453a;
+  --violet: #bf5af2;
+  --blue: #0a84ff;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --glass: #161618;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, ui-sans-serif, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -42,34 +42,14 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.2; letter-spacing: -0.035em; }
 p { color: var(--muted); }
 
-.ambient {
-  position: fixed;
-  pointer-events: none;
-  z-index: -1;
-  filter: blur(110px);
-  border-radius: 50%;
-  opacity: 0.16;
-}
-.ambient-a { background: #20bca7; width: 650px; height: 650px; top: -270px; right: -150px; }
-.ambient-b { background: #5852c8; width: 600px; height: 700px; left: -350px; top: 600px; opacity: 0.12; }
-
-.grid-bg {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 650px;
-  z-index: -1;
-  opacity: 0.16;
-  background-image: linear-gradient(#34505e 1px, transparent 1px), linear-gradient(90deg, #34505e 1px, transparent 1px);
-  background-size: 65px 65px;
-  mask-image: linear-gradient(black, transparent);
-}
+.ambient, .grid-bg { display: none; }
 
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
   width: 100%;
-  background: rgba(9, 18, 28, 0.72);
+  background: rgba(22, 22, 23, 0.8);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -175,7 +155,7 @@ main, footer { max-width: 1180px; margin: auto; padding-left: clamp(16px, 3vw, 3
 .eyebrow { margin-bottom: 18px; }
 .hero h1 { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.12; font-weight: 650; letter-spacing: -2.6px; }
 .hero h1 > span {
-  background: linear-gradient(90deg, #9ee5cb, #c0d9eb);
+  background: linear-gradient(90deg, #2997ff, #64d2ff);
   color: transparent;
   background-clip: text;
 }
@@ -220,16 +200,13 @@ main, footer { max-width: 1180px; margin: auto; padding-left: clamp(16px, 3vw, 3
 .spark-two { right: 65px; bottom: 40px; font-size: 32px; }
 
 .glass {
-  background: linear-gradient(135deg, rgba(26, 41, 56, 0.62), rgba(14, 25, 38, 0.72));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #161618;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 20px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  transition: border-color 0.25s ease, transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 .glass:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .workspace { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: stretch; }
@@ -327,20 +304,20 @@ textarea::placeholder { color: #718393; }
 .scan-actions { display: flex; gap: 10px; margin-top: 16px; }
 .primary {
   flex: 1;
-  border: 1px solid #bcffdf77;
-  background: linear-gradient(110deg, #a2f1cf, #70d8bc);
-  color: #102e29;
-  font-size: 13px;
-  font-weight: 700;
-  border-radius: 10px;
+  border: 0;
+  background: #0a84ff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
   padding: 13px 18px;
   display: flex;
-  justify-content: space-between;
-  box-shadow: 0 4px 0 #325f52, 0 10px 25px #72e1ba12;
-  transition: transform 0.2s, filter 0.2s;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
-.primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
-.primary:active { transform: translateY(2px); }
+.primary:hover { background: #0077ed; }
+.primary:active { transform: scale(0.98); }
 .clear {
   background: transparent;
   border: 1px solid var(--border);
