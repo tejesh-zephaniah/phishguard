@@ -20,19 +20,20 @@
         <span class="brand-mark">✦</span> Phish<span>Guard</span><span class="brand-dot"></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="#analyzer" class="active">Analyze</a>
-        <a href="#learn">Safety library</a>
-        <a href="#real-tests">Test lab</a>
-        <a href="#how-it-works">How it works</a>
+        <a href="#analyzer" class="active" data-i18n="navAnalyze">Analyze</a>
+        <a href="#learn" data-i18n="navLibrary">Safety library</a>
+        <a href="#real-tests" data-i18n="navLab">Test lab</a>
+        <a href="#how-it-works" data-i18n="navHow">How it works</a>
       </nav>
       <div class="nav-actions">
         <select id="lang-select" class="lang-select" aria-label="Language">
           <option value="en">English</option>
           <option value="hi">हिन्दी</option>
+          <option value="kn">ಕನ್ನಡ</option>
           <option value="ta">தமிழ்</option>
           <option value="te">తెలుగు</option>
         </select>
-        <span class="privacy-pill"><span></span> Private by design</span>
+        <span class="privacy-pill"><span></span> <b data-i18n="privacyPill" style="font-weight:inherit">Private by design</b></span>
       </div>
     </div>
   </header>
@@ -44,9 +45,9 @@
         <h1 data-i18n="heroTitle">Pause. Check.<br><span>Stay one step ahead.</span></h1>
         <p data-i18n="heroSub">A suspicious message? An unfamiliar link?<br>Spot the warning signs before you click, share or pay.</p>
         <div class="hero-tags">
-          <span>✧ Explainable results</span>
-          <span>⌁ No sign-up</span>
-          <span>◈ On-device analysis</span>
+          <span data-i18n="tag1">✧ Explainable results</span>
+          <span data-i18n="tag2">⌁ No sign-up</span>
+          <span data-i18n="tag3">◈ On-device analysis</span>
         </div>
       </div>
       <div class="shield-scene" aria-hidden="true">
@@ -78,26 +79,26 @@
       <div class="glass input-panel">
         <div class="panel-top">
           <div>
-            <div class="section-kicker">01 / INVESTIGATE</div>
-            <h2>What looks suspicious?</h2>
+            <div class="section-kicker" data-i18n="investigateKicker">01 / INVESTIGATE</div>
+            <h2 data-i18n="investigateTitle">What looks suspicious?</h2>
           </div>
           <span class="small-icon">⌘</span>
         </div>
 
         <div class="segmented" role="group" aria-label="Input type">
-          <button type="button" data-mode="message" class="selected" aria-pressed="true">≡ &nbsp; Message / text</button>
-          <button type="button" data-mode="url" aria-pressed="false">↗ &nbsp; Website link</button>
+          <button type="button" data-mode="message" class="selected" aria-pressed="true" data-i18n="modeMsg">≡ &nbsp; Message / text</button>
+          <button type="button" data-mode="url" aria-pressed="false" data-i18n="modeUrl">↗ &nbsp; Website link</button>
         </div>
 
         <form id="scan-form">
           <div class="label-row">
-            <label for="suspect" id="input-label">Paste the message you want to check</label>
-            <button type="button" id="paste-button" class="paste-btn">⎘ Paste</button>
+            <label for="suspect" id="input-label" data-i18n="pasteLabel">Paste the message you want to check</label>
+            <button type="button" id="paste-button" class="paste-btn" data-i18n="pasteBtn">⎘ Paste</button>
           </div>
           <div class="textarea-wrap">
             <textarea id="suspect" maxlength="10000" spellcheck="false" placeholder="Paste a suspicious SMS, WhatsApp message, email or website link here…" aria-describedby="input-help input-error"></textarea>
             <div class="textarea-bottom">
-              <span>⌁ Your input stays on this device</span>
+              <span data-i18n="stayOnDevice">⌁ Your input stays on this device</span>
               <span id="char-count">0 / 10,000</span>
             </div>
           </div>
@@ -106,25 +107,25 @@
           <div class="live-lookup-box">
             <label>
               <input id="live-check" type="checkbox">
-              Check URL reputation online (optional; sends only the URL to companion server)
+              <span data-i18n="liveCheckLabel">Check URL reputation online (optional; sends only the URL to companion server)</span>
             </label>
-            <p id="live-status" aria-live="polite">Offline analysis is always available. Online lookup checks Google Safe Browsing / DNS when the companion server is running.</p>
+            <p id="live-status" aria-live="polite" data-i18n="liveStatus">Offline analysis is always available. Online lookup checks Google Safe Browsing / DNS when the companion server is running.</p>
           </div>
 
           <div class="scan-actions">
             <button class="primary" type="submit" id="scan-button"><span data-i18n="analyzeBtn">Analyze risk</span><span>↗</span></button>
             <button class="clear" type="button" id="clear-button" data-i18n="clearBtn">Clear</button>
           </div>
-          <p id="input-help" class="helper">Checks message intent, brand consistency, URL entropy, homoglyphs and app lures. Links are never opened.</p>
+          <p id="input-help" class="helper" data-i18n="inputHelp">Checks message intent, brand consistency, URL entropy, homoglyphs and app lures. Links are never opened.</p>
         </form>
 
         <div class="examples">
-          <span>TRY AN EXAMPLE</span>
+          <span data-i18n="tryExample">TRY AN EXAMPLE</span>
           <div>
-            <button type="button" data-example="phishing">↗ Phishing</button>
-            <button type="button" data-example="arrest">⚑ Digital arrest</button>
-            <button type="button" data-example="app">▧ App scam</button>
-            <button type="button" data-example="benign">✓ Everyday message</button>
+            <button type="button" data-example="phishing" data-i18n="exPhish">↗ Phishing</button>
+            <button type="button" data-example="arrest" data-i18n="exArrest">⚑ Digital arrest</button>
+            <button type="button" data-example="app" data-i18n="exApp">▧ App scam</button>
+            <button type="button" data-example="benign" data-i18n="exBenign">✓ Everyday message</button>
           </div>
         </div>
       </div>
@@ -132,25 +133,25 @@
       <aside class="glass result-panel" id="result-panel" aria-live="polite" aria-atomic="true">
         <div class="panel-top">
           <div>
-            <div class="section-kicker">02 / UNDERSTAND</div>
-            <h2>Your risk snapshot</h2>
+            <div class="section-kicker" data-i18n="understandKicker">02 / UNDERSTAND</div>
+            <h2 data-i18n="understandTitle">Your risk snapshot</h2>
           </div>
-          <span class="result-state" id="result-state">Ready to check</span>
+          <span class="result-state" id="result-state" data-i18n="resultStateReady">Ready to check</span>
         </div>
 
         <div class="dial-wrap">
           <div class="dial" id="dial">
             <div class="dial-core">
               <span id="score">—</span>
-              <small>RISK INDEX / 100</small>
+              <small data-i18n="riskIndexLabel">RISK INDEX / 100</small>
             </div>
           </div>
           <div class="dial-orbit"></div>
         </div>
 
         <div class="result-heading">
-          <h3 id="risk-title">A little caution. A lot of clarity.</h3>
-          <p id="risk-description">Add a message or link to see its risk indicators and what to do next.</p>
+          <h3 id="risk-title" data-i18n="riskTitleDefault">A little caution. A lot of clarity.</h3>
+          <p id="risk-description" data-i18n="riskDescDefault">Add a message or link to see its risk indicators and what to do next.</p>
         </div>
 
         <div id="intent-card" class="intent-card" hidden>
@@ -160,21 +161,21 @@
         </div>
 
         <div class="risk-scale">
-          <span>LOW <i></i> 0–24</span>
-          <span>MEDIUM <i></i> 25–59</span>
-          <span>HIGH <i></i> 60–100</span>
+          <span data-i18n="scaleLow">LOW <i></i> 0–24</span>
+          <span data-i18n="scaleMed">MEDIUM <i></i> 25–59</span>
+          <span data-i18n="scaleHigh">HIGH <i></i> 60–100</span>
         </div>
 
         <div id="result-summary" class="result-summary">
           <span>◇</span>
-          <p>Five checks. Clear reasons.<br>No mystery verdicts.</p>
+          <p data-i18n="summaryDefault">Five checks. Clear reasons.<br>No mystery verdicts.</p>
         </div>
 
         <div class="report-actions">
-          <button type="button" id="download-txt" class="report-button" hidden>↓ &nbsp; Report (.txt)</button>
+          <button type="button" id="download-txt" class="report-button" hidden data-i18n="dlTxt">↓ &nbsp; Report (.txt)</button>
           <button type="button" id="download-json" class="report-button secondary" hidden>{ } &nbsp; JSON</button>
         </div>
-        <p class="result-disclaimer">An indicative score, not a guarantee of safety or a malware scan.</p>
+        <p class="result-disclaimer" data-i18n="disclaimer">An indicative score, not a guarantee of safety or a malware scan.</p>
       </aside>
     </section>
 
@@ -219,17 +220,17 @@
     <section id="learn" class="learn">
       <div class="section-heading">
         <div>
-          <div class="section-kicker">BUILD YOUR DIGITAL INSTINCTS</div>
-          <h2>Know the scam.<br><span>Break the pattern.</span></h2>
+          <div class="section-kicker" data-i18n="learnKicker">BUILD YOUR DIGITAL INSTINCTS</div>
+          <h2 data-i18n="learnTitle">Know the scam.<br><span>Break the pattern.</span></h2>
         </div>
-        <p>Three common threats. A few simple habits<br>that make a real difference.</p>
+        <p data-i18n="learnSub">Three common threats. A few simple habits<br>that make a real difference.</p>
       </div>
       <div class="learn-grid">
         <article class="glass learn-card">
           <div class="learn-icon mint">↗</div>
           <span class="card-number">01</span>
-          <h3>Phishing &amp; deceptive links</h3>
-          <p>A familiar logo or urgent message can hide a request for your password, OTP or money.</p>
+          <h3 data-i18n="card1Title">Phishing &amp; deceptive links</h3>
+          <p data-i18n="card1Desc">A familiar logo or urgent message can hide a request for your password, OTP or money.</p>
           <details>
             <summary>Know the warning signs <span>+</span></summary>
             <ul>
@@ -243,8 +244,8 @@
         <article class="glass learn-card">
           <div class="learn-icon violet">⚑</div>
           <span class="card-number">02</span>
-          <h3>Digital arrest scams</h3>
-          <p>Someone claims to be an official, frightens you with a case, then demands money or secrecy.</p>
+          <h3 data-i18n="card2Title">Digital arrest scams</h3>
+          <p data-i18n="card2Desc">Someone claims to be an official, frightens you with a case, then demands money or secrecy.</p>
           <details>
             <summary>Take back control <span>+</span></summary>
             <ul>
@@ -258,8 +259,8 @@
         <article class="glass learn-card">
           <div class="learn-icon blue">▧</div>
           <span class="card-number">03</span>
-          <h3>Malicious app lures</h3>
-          <p>A “KYC update” or support request asks you to install an APK or give remote access.</p>
+          <h3 data-i18n="card3Title">Malicious app lures</h3>
+          <p data-i18n="card3Desc">A “KYC update” or support request asks you to install an APK or give remote access.</p>
           <details>
             <summary>Keep your device yours <span>+</span></summary>
             <ul>
@@ -276,10 +277,10 @@
     <section id="real-tests" class="learn">
       <div class="section-heading">
         <div>
-          <div class="section-kicker">REAL REPORTS / TEST LAB</div>
-          <h2>Reported scams.<br><span>Test the detector.</span></h2>
+          <div class="section-kicker" data-i18n="labKicker">REAL REPORTS / TEST LAB</div>
+          <h2 data-i18n="labTitle">Reported scams.<br><span>Test the detector.</span></h2>
         </div>
-        <p>Source-backed examples and clearly labelled reconstructions. Defanged links are never opened.</p>
+        <p data-i18n="labSub">Source-backed examples and clearly labelled reconstructions. Defanged links are never opened.</p>
       </div>
       <div class="learn-grid">
         <article class="glass learn-card">
@@ -332,11 +333,11 @@
       <div class="glass benchmark-box" id="benchmark-box">
         <div class="benchmark-head">
           <div>
-            <div class="section-kicker">LIVE EVIDENCE &amp; VERIFICATION</div>
-            <h3>On-device accuracy benchmark</h3>
-            <p>Run 20 real-world scams and tricky benign messages right in your browser to verify Precision, Recall, and False Positive Rate live.</p>
+            <div class="section-kicker" data-i18n="benchKicker">LIVE EVIDENCE &amp; VERIFICATION</div>
+            <h3 data-i18n="benchTitle">On-device accuracy benchmark</h3>
+            <p data-i18n="benchSub">Run 20 real-world scams and tricky benign messages right in your browser to verify Precision, Recall, and False Positive Rate live.</p>
           </div>
-          <button type="button" id="run-benchmark" class="case-test">▶ Run 20-case self-test</button>
+          <button type="button" id="run-benchmark" class="case-test" data-i18n="benchBtn">▶ Run 20-case self-test</button>
         </div>
         <div id="benchmark-results" class="benchmark-results" hidden></div>
       </div>
@@ -344,13 +345,13 @@
 
     <section class="glass how" id="how-it-works">
       <div>
-        <div class="section-kicker">SIMPLE BY DESIGN</div>
-        <h2>From doubt to a next step.</h2>
+        <div class="section-kicker" data-i18n="howKicker">SIMPLE BY DESIGN</div>
+        <h2 data-i18n="howTitle">From doubt to a next step.</h2>
       </div>
       <ol>
-        <li><b>01</b><div><h3>Paste</h3><p>Add a suspicious message or URL (English, Hinglish, or Hindi).</p></div></li>
-        <li><b>02</b><div><h3>Check</h3><p>Five weighted groups plus URL forensics, brand consistency, and n-gram similarity inspect it locally.</p></div></li>
-        <li><b>03</b><div><h3>Understand</h3><p>See highlighted warning signs, the attacker's likely goal, and safer actions.</p></div></li>
+        <li><b>01</b><div><h3 data-i18n="step1Title">Paste</h3><p data-i18n="step1Desc">Add a suspicious message or URL (English, Hinglish, or Hindi).</p></div></li>
+        <li><b>02</b><div><h3 data-i18n="step2Title">Check</h3><p data-i18n="step2Desc">Five weighted groups plus URL forensics, brand consistency, and n-gram similarity inspect it locally.</p></div></li>
+        <li><b>03</b><div><h3 data-i18n="step3Title">Understand</h3><p data-i18n="step3Desc">See highlighted warning signs, the attacker's likely goal, and safer actions.</p></div></li>
       </ol>
       <details class="methodology">
         <summary>How is the score calculated?</summary>
@@ -391,18 +392,18 @@
       <div>
         <span>✦</span>
         <div>
-          <h3>Already shared information or sent money?</h3>
-          <p>Contact your bank through an official channel (call 1930 in India) and report the incident promptly.</p>
+          <h3 data-i18n="reportTitle">Already shared information or sent money?</h3>
+          <p data-i18n="reportSub">Contact your bank through an official channel (call 1930 in India) and report the incident promptly.</p>
         </div>
       </div>
-      <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">Official reporting portal ↗</a>
+      <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="reportBtn">Official reporting portal ↗</a>
     </section>
   </main>
 
   <footer>
     <a class="brand" href="#">✦ Phish<span>Guard</span></a>
-    <p>Built for awareness. Designed for everyday decisions.</p>
-    <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2020570" target="_blank" rel="noopener noreferrer">Safety guidance ↗</a>
+    <p data-i18n="footerTag">Built for awareness. Designed for everyday decisions.</p>
+    <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2020570" target="_blank" rel="noopener noreferrer" data-i18n="safetyGuidance">Safety guidance ↗</a>
   </footer>
 
   <script src="engine.js"></script>

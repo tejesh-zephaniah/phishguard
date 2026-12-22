@@ -14,44 +14,216 @@
 
   const I18N = {
     en: {
+      navAnalyze: 'Analyze', navLibrary: 'Safety library', navLab: 'Test lab', navHow: 'How it works',
+      privacyPill: 'Private by design',
       eyebrow: 'YOUR EVERYDAY CYBER SAFETY COMPANION',
       heroTitle: 'Pause. Check.<br><span>Stay one step ahead.</span>',
       heroSub: 'A suspicious message? An unfamiliar link?<br>Spot the warning signs before you click, share or pay.',
-      analyzeBtn: 'Analyze risk',
-      clearBtn: 'Clear'
+      tag1: '✧ Explainable results', tag2: '⌁ No sign-up', tag3: '◈ On-device analysis',
+      investigateKicker: '01 / INVESTIGATE', investigateTitle: 'What looks suspicious?',
+      modeMsg: '≡  Message / text', modeUrl: '↗  Website link',
+      pasteLabel: 'Paste the message you want to check', pasteBtn: '⎘ Paste',
+      stayOnDevice: '⌁ Your input stays on this device',
+      liveCheckLabel: 'Check URL reputation online (optional; sends only the URL to companion server)',
+      liveStatus: 'Offline analysis is always available. Online lookup checks Google Safe Browsing / DNS when the companion server is running.',
+      analyzeBtn: 'Analyze risk', clearBtn: 'Clear',
+      inputHelp: 'Checks message intent, brand consistency, URL entropy, homoglyphs and app lures. Links are never opened.',
+      tryExample: 'TRY AN EXAMPLE', exPhish: '↗ Phishing', exArrest: '⚑ Digital arrest', exApp: '▧ App scam', exBenign: '✓ Everyday message',
+      understandKicker: '02 / UNDERSTAND', understandTitle: 'Your risk snapshot', resultStateReady: 'Ready to check',
+      riskIndexLabel: 'RISK INDEX / 100', riskTitleDefault: 'A little caution. A lot of clarity.',
+      riskDescDefault: 'Add a message or link to see its risk indicators and what to do next.',
+      summaryDefault: 'Five checks. Clear reasons.<br>No mystery verdicts.', dlTxt: '↓  Report (.txt)',
+      disclaimer: 'An indicative score, not a guarantee of safety or a malware scan.',
+      learnKicker: 'BUILD YOUR DIGITAL INSTINCTS', learnTitle: 'Know the scam.<br><span>Break the pattern.</span>',
+      learnSub: 'Three common threats. A few simple habits<br>that make a real difference.',
+      card1Title: 'Phishing & deceptive links', card1Desc: 'A familiar logo or urgent message can hide a request for your password, OTP or money.',
+      card2Title: 'Digital arrest scams', card2Desc: 'Someone claims to be an official, frightens you with a case, then demands money or secrecy.',
+      card3Title: 'Malicious app lures', card3Desc: 'A “KYC update” or support request asks you to install an APK or give remote access.',
+      labKicker: 'REAL REPORTS / TEST LAB', labTitle: 'Reported scams.<br><span>Test the detector.</span>',
+      labSub: 'Source-backed examples and clearly labelled reconstructions. Defanged links are never opened.',
+      benchKicker: 'LIVE EVIDENCE & VERIFICATION', benchTitle: 'On-device accuracy benchmark',
+      benchSub: 'Run 20 real-world scams and tricky benign messages right in your browser to verify Precision, Recall, and False Positive Rate live.',
+      benchBtn: '▶ Run 20-case self-test',
+      howKicker: 'SIMPLE BY DESIGN', howTitle: 'From doubt to a next step.',
+      step1Title: 'Paste', step1Desc: 'Add a suspicious message or URL (English, Hinglish, or Hindi).',
+      step2Title: 'Check', step2Desc: 'Five weighted groups plus URL forensics, brand consistency, and n-gram similarity inspect it locally.',
+      step3Title: 'Understand', step3Desc: 'See highlighted warning signs, the attacker\'s likely goal, and safer actions.',
+      reportTitle: 'Already shared information or sent money?',
+      reportSub: 'Contact your bank through an official channel (call 1930 in India) and report the incident promptly.',
+      reportBtn: 'Official reporting portal ↗', footerTag: 'Built for awareness. Designed for everyday decisions.', safetyGuidance: 'Safety guidance ↗'
     },
     hi: {
+      navAnalyze: 'जांचें', navLibrary: 'सुरक्षा पुस्तकालय', navLab: 'टेस्ट लैब', navHow: 'कैसे काम करता है',
+      privacyPill: 'पूरी तरह निजी',
       eyebrow: 'आपका दैनिक साइबर सुरक्षा साथी',
       heroTitle: 'रुकें। जांचें।<br><span>एक कदम आगे रहें।</span>',
       heroSub: 'कोई संदिग्ध संदेश या अनजान लिंक?<br>क्लिक करने, शेयर करने या भुगतान करने से पहले चेतावनी के संकेत पहचानें।',
-      analyzeBtn: 'जोखिम जांचें',
-      clearBtn: 'साफ़ करें'
+      tag1: '✧ स्पष्ट परिणाम', tag2: '⌁ बिना साइन-अप', tag3: '◈ डिवाइस पर जांच',
+      investigateKicker: '01 / जांच', investigateTitle: 'क्या संदिग्ध लग रहा है?',
+      modeMsg: '≡  संदेश / टेक्स्ट', modeUrl: '↗  वेबसाइट लिंक',
+      pasteLabel: 'जांचने के लिए संदेश पेस्ट करें', pasteBtn: '⎘ पेस्ट',
+      stayOnDevice: '⌁ आपका डेटा आपके डिवाइस पर ही रहता है',
+      liveCheckLabel: 'ऑनलाइन URL प्रतिष्ठा जांचें (वैकल्पिक)',
+      liveStatus: 'ऑफ़लाइन जांच हमेशा उपलब्ध है।',
+      analyzeBtn: 'जोखिम जांचें', clearBtn: 'साफ़ करें',
+      inputHelp: 'संदेश के इरादे, ब्रांड मिलान और लिंक संरचना की जांच करता है। लिंक कभी खोले नहीं जाते।',
+      tryExample: 'उदाहरण आज़माएँ', exPhish: '↗ फ़िशिंग', exArrest: '⚑ डिजिटल अरेस्ट', exApp: '▧ ऐप घोटाला', exBenign: '✓ सामान्य संदेश',
+      understandKicker: '02 / समझें', understandTitle: 'आपका जोखिम सारांश', resultStateReady: 'जांच के लिए तैयार',
+      riskIndexLabel: 'जोखिम सूचकांक / 100', riskTitleDefault: 'थोड़ी सावधानी। पूरी स्पष्टता।',
+      riskDescDefault: 'संकेत और अगले कदम देखने के लिए संदेश या लिंक जोड़ें।',
+      summaryDefault: 'पांच जांच। स्पष्ट कारण।<br>कोई अस्पष्ट निर्णय नहीं।', dlTxt: '↓  रिपोर्ट (.txt)',
+      disclaimer: 'यह एक संकेतक स्कोर है, सुरक्षा की गारंटी नहीं।',
+      learnKicker: 'डिजिटल समझ बढ़ाएँ', learnTitle: 'घोटाले को पहचानें।<br><span>जाल से बचें।</span>',
+      learnSub: 'तीन आम खतरे। कुछ सरल आदतें जो बड़ा फर्क लाती हैं।',
+      card1Title: 'फ़िशिंग और नकली लिंक', card1Desc: 'जाना-पहचाना नाम या जल्दबाज़ी भरा संदेश आपके पासवर्ड या ओटीपी के लिए जाल हो सकता है।',
+      card2Title: 'डिजिटल अरेस्ट घोटाला', card2Desc: 'कोई अधिकारी बनकर केस का डर दिखाता है और पैसे या गोपनीयता की मांग करता है।',
+      card3Title: 'खतरनाक ऐप का लालच', card3Desc: 'KYC अपडेट या सहायता के नाम पर APK इंस्टॉल करने या स्क्रीन शेयर करने को कहा जाता है।',
+      labKicker: 'वास्तविक रिपोर्ट / टेस्ट लैब', labTitle: 'रिपोर्ट किए गए घोटाले।<br><span>डिटेक्टर जांचें।</span>',
+      labSub: 'सरकारी सलाह और वास्तविक उदाहरणों पर आधारित परीक्षण।',
+      benchKicker: 'लाइव प्रमाण और सत्यापन', benchTitle: 'डिवाइस पर सटीकता बेंचमार्क',
+      benchSub: 'ब्राउज़र में 20 वास्तविक घोटालों और सामान्य संदेशों पर सटीकता जांचें।',
+      benchBtn: '▶ 20-केस सेल्फ़-टेस्ट चलाएँ',
+      howKicker: 'सरल डिज़ाइन', howTitle: 'संदेह से सही कदम तक।',
+      step1Title: 'पेस्ट करें', step1Desc: 'संदिग्ध संदेश या URL दर्ज करें।',
+      step2Title: 'जांचें', step2Desc: 'पांच नियम समूह और URL फ़ोरेंसिक स्थानीय रूप से जांचते हैं।',
+      step3Title: 'समझें', step3Desc: 'हाइलाइट किए गए संकेत और सुरक्षित अगले कदम देखें।',
+      reportTitle: 'क्या आपने पहले ही जानकारी या पैसे भेज दिए हैं?',
+      reportSub: 'तुरंत अपने बैंक से संपर्क करें (भारत में 1930 पर कॉल करें) और शिकायत दर्ज करें।',
+      reportBtn: 'आधिकारिक रिपोर्टिंग पोर्टल ↗', footerTag: 'जागरूकता के लिए निर्मित।', safetyGuidance: 'सुरक्षा मार्गदर्शन ↗'
+    },
+    kn: {
+      navAnalyze: 'ಪರಿಶೀಲಿಸಿ', navLibrary: 'ಸುರಕ್ಷತಾ ಮಾಹಿತಿ', navLab: 'ಟೆಸ್ಟ್ ಲ್ಯಾಬ್', navHow: 'ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
+      privacyPill: 'ಖಾಸಗಿ ವಿನ್ಯಾಸ',
+      eyebrow: 'ನಿಮ್ಮ ದೈನಂದಿನ ಸೈಬರ್ ಸುರಕ್ಷತಾ ಸಂಗಾತಿ',
+      heroTitle: 'ನಿಲ್ಲಿಸಿ. ಪರಿಶೀಲಿಸಿ.<br><span>ಒಂದು ಹೆಜ್ಜೆ ಮುಂದಿರಿ.</span>',
+      heroSub: 'ಸಂಶಯಾಸ್ಪದ ಸಂದೇಶವೇ? ಅಪರಿಚಿತ ಲಿಂಕ್ ಇದೆಯೇ?<br>ಕ್ಲಿಕ್ ಮಾಡುವ, ಹಂಚಿಕೊಳ್ಳುವ ಅಥವಾ ಹಣ ಕಳುಹಿಸುವ ಮೊದಲು ಎಚ್ಚರಿಕೆ ಚಿಹ್ನೆಗಳನ್ನು ಗುರುತಿಸಿ.',
+      tag1: '✧ ಸ್ಪಷ್ಟ ಫಲಿತಾಂಶಗಳು', tag2: '⌁ ಸೈನ್-ಅಪ್ ಇಲ್ಲ', tag3: '◈ ಸಾಧನದಲ್ಲೇ ವಿಶ್ಲೇಷಣೆ',
+      investigateKicker: '01 / ತನಿಖೆ', investigateTitle: 'ಏನು ಸಂಶಯಾಸ್ಪದವಾಗಿದೆ?',
+      modeMsg: '≡  ಸಂದೇಶ / ಪಠ್ಯ', modeUrl: '↗  ವೆಬ್‌ಸೈಟ್ ಲಿಂಕ್',
+      pasteLabel: 'ಪರಿಶೀಲಿಸಬೇಕಾದ ಸಂದೇಶವನ್ನು ಅಂಟಿಸಿ', pasteBtn: '⎘ ಅಂಟಿಸಿ',
+      stayOnDevice: '⌁ ನಿಮ್ಮ ಮಾಹಿತಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ',
+      liveCheckLabel: 'ಆನ್‌ಲೈನ್ URL ಖ್ಯಾತಿ ಪರಿಶೀಲಿಸಿ (ಐಚ್ಛಿಕ)',
+      liveStatus: 'ಆಫ್‌ಲೈನ್ ವಿಶ್ಲೇಷಣೆ ಯಾವಾಗಲೂ ಲಭ್ಯವಿದೆ.',
+      analyzeBtn: 'ಅಪಾಯ ಪರಿಶೀಲಿಸಿ', clearBtn: 'ಅಳಿಸಿ',
+      inputHelp: 'ಸಂದೇಶದ ಉದ್ದೇಶ, ಬ್ರ್ಯಾಂಡ್ ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಲಿಂಕ್ ರಚನೆಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ. ಲಿಂಕ್‌ಗಳನ್ನು ಎಂದಿಗೂ ತೆರೆಯುವುದಿಲ್ಲ.',
+      tryExample: 'ಉದಾಹರಣೆ ಪ್ರಯತ್ನಿಸಿ', exPhish: '↗ ಫಿಶಿಂಗ್', exArrest: '⚑ ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್', exApp: '▧ ಆ್ಯಪ್ ವಂಚನೆ', exBenign: '✓ ಸಾಮಾನ್ಯ ಸಂದೇಶ',
+      understandKicker: '02 / ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ', understandTitle: 'ನಿಮ್ಮ ಅಪಾಯದ ಸಾರಾಂಶ', resultStateReady: 'ಪರಿಶೀಲನೆಗೆ ಸಿದ್ಧ',
+      riskIndexLabel: 'ಅಪಾಯ ಸೂಚ್ಯಂಕ / 100', riskTitleDefault: 'ಸ್ವಲ್ಪ ಎಚ್ಚರಿಕೆ. ಸಂಪೂರ್ಣ ಸ್ಪಷ್ಟತೆ.',
+      riskDescDefault: 'ಅಪಾಯದ ಸೂಚನೆಗಳು ಮತ್ತು ಮುಂದಿನ ಕ್ರಮಗಳನ್ನು ನೋಡಲು ಸಂದೇಶ ಅಥವಾ ಲಿಂಕ್ ಸೇರಿಸಿ.',
+      summaryDefault: 'ಐದು ಪರಿಶೀಲನೆಗಳು. ಸ್ಪಷ್ಟ ಕಾರಣಗಳು.<br>ಯಾವುದೇ ಗೊಂದಲವಿಲ್ಲ.', dlTxt: '↓  ವರದಿ (.txt)',
+      disclaimer: 'ಇದು ಸೂಚಕ ಸ್ಕೋರ್ ಮಾತ್ರ, ಸುರಕ್ಷತೆಯ ಖಾತರಿಯಲ್ಲ.',
+      learnKicker: 'ಡಿಜಿಟಲ್ ಅರಿವು ಬೆಳೆಸಿಕೊಳ್ಳಿ', learnTitle: 'ವಂಚನೆಯನ್ನು ಗುರುತಿಸಿ.<br><span>ಜಾಲದಿಂದ ತಪ್ಪಿಸಿಕೊಳ್ಳಿ.</span>',
+      learnSub: 'ಮೂರು ಸಾಮಾನ್ಯ ಬೆದರಿಕೆಗಳು ಮತ್ತು ಸುರಕ್ಷಿತ ಅಭ್ಯಾಸಗಳು.',
+      card1Title: 'ಫಿಶಿಂಗ್ ಮತ್ತು ನಕಲಿ ಲಿಂಕ್‌ಗಳು', card1Desc: 'ಪರಿಚಿತ ಹೆಸರು ಅಥವಾ ತುರ್ತು ಸಂದೇಶವು ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ OTP ಕದಿಯುವ ಜಾಲವಾಗಿರಬಹುದು.',
+      card2Title: 'ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ವಂಚನೆ', card2Desc: 'ಅಧಿಕಾರಿಗಳಂತೆ ನಟಿಸಿ ಕೇಸ್ ಭಯ ಹುಟ್ಟಿಸಿ ಹಣ ಅಥವಾ ಗೌಪ್ಯತೆ ಕೇಳುವ ವಂಚನೆ.',
+      card3Title: 'ಅಪಾಯಕಾರಿ ಆ್ಯಪ್ ಆಮಿಷ', card3Desc: 'KYC ಅಪ್‌ಡೇಟ್ ಹೆಸರಿನಲ್ಲಿ APK ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಅಥವಾ ರಿಮೋಟ್ ಆ್ಯಕ್ಸೆಸ್ ಕೇಳುತ್ತಾರೆ.',
+      labKicker: 'ನೈಜ ವರದಿಗಳು / ಟೆಸ್ಟ್ ಲ್ಯಾಬ್', labTitle: 'ವರದಿಯಾದ ವಂಚನೆಗಳು.<br><span>ಡಿಟೆಕ್ಟರ್ ಪರೀಕ್ಷಿಸಿ.</span>',
+      labSub: 'ಅಧಿಕೃತ ಸಲಹೆಗಳು ಮತ್ತು ನೈಜ ಉದಾಹರಣೆಗಳ ಪರೀಕ್ಷೆ.',
+      benchKicker: 'ನೇರ ಪುರಾವೆ ಮತ್ತು ಪರಿಶೀಲನೆ', benchTitle: 'ಸಾಧನದಲ್ಲೇ ನಿಖರತೆ ಮಾಪನ',
+      benchSub: 'ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ 20 ನೈಜ ವಂಚನೆಗಳು ಮತ್ತು ಸಾಮಾನ್ಯ ಸಂದೇಶಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ.',
+      benchBtn: '▶ 20-ಕೇಸ್ ಸ್ವಯಂ-ಪರೀಕ್ಷೆ ನಡೆಸಿ',
+      howKicker: 'ಸರಳ ವಿನ್ಯಾಸ', howTitle: 'ಸಂಶಯದಿಂದ ಸುರಕ್ಷಿತ ಹೆಜ್ಜೆಗೆ.',
+      step1Title: 'ಅಂಟಿಸಿ', step1Desc: 'ಸಂಶಯಾಸ್ಪದ ಸಂದೇಶ ಅಥವಾ URL ಹಾಕಿ.',
+      step2Title: 'ಪರಿಶೀಲಿಸಿ', step2Desc: 'ಐದು ನಿಯಮ ಗುಂಪುಗಳು ಮತ್ತು URL ಫೋರೆನ್ಸಿಕ್ಸ್ ಸ್ಥಳೀಯವಾಗಿ ಪರಿಶೀಲಿಸುತ್ತವೆ.',
+      step3Title: 'ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ', step3Desc: 'ಹೈಲೈಟ್ ಮಾಡಿದ ಎಚ್ಚರಿಕೆಗಳು ಮತ್ತು ಸುರಕ್ಷಿತ ಕ್ರಮಗಳನ್ನು ನೋಡಿ.',
+      reportTitle: 'ಈಗಾಗಲೇ ಮಾಹಿತಿ ಅಥವಾ ಹಣ ಕಳುಹಿಸಿದ್ದೀರಾ?',
+      reportSub: 'ತಕ್ಷಣ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಿ (ಭಾರತದಲ್ಲಿ 1930 ಗೆ ಕರೆ ಮಾಡಿ) ಮತ್ತು ದೂರು ದಾಖಲಿಸಿ.',
+      reportBtn: 'ಅಧಿಕೃತ ದೂರು ಪೋರ್ಟಲ್ ↗', footerTag: 'ಜಾಗೃತಿಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ.', safetyGuidance: 'ಸುರಕ್ಷತಾ ಮಾರ್ಗದರ್ಶಿ ↗'
     },
     ta: {
+      navAnalyze: 'சரிபார்', navLibrary: 'பாதுகாப்பு நூலகம்', navLab: 'சோதனை ஆய்வகம்', navHow: 'எப்படி செயல்படுகிறது',
+      privacyPill: 'தனியுரிமை வடிவமைப்பு',
       eyebrow: 'உங்கள் தினசரி சைபர் பாதுகாப்பு துணை',
       heroTitle: 'நிறுத்துங்கள். சரிபாருங்கள்.<br><span>ஒரு படி முன்னே இருங்கள்.</span>',
       heroSub: 'சந்தேகத்திற்கிடமான செய்தி அல்லது புதிய இணைப்பா?<br>கிளிக் செய்வதற்கு முன் எச்சரிக்கை அறிகுறிகளைக் கண்டறியுங்கள்.',
-      analyzeBtn: 'ஆபத்தை சரிபார்',
-      clearBtn: 'அழி'
+      tag1: '✧ தெளிவான முடிவுகள்', tag2: '⌁ பதிவு தேவையில்லை', tag3: '◈ சாதனத்திலேயே ஆய்வு',
+      investigateKicker: '01 / ஆய்வு', investigateTitle: 'எது சந்தேகமாக உள்ளது?',
+      modeMsg: '≡  செய்தி / உரை', modeUrl: '↗  இணைய இணைப்பு',
+      pasteLabel: 'சரிபார்க்க வேண்டிய செய்தியை ஒட்டவும்', pasteBtn: '⎘ ஒட்டு',
+      stayOnDevice: '⌁ உங்கள் தகவல் உங்கள் சாதனத்திலேயே இருக்கும்',
+      liveCheckLabel: 'ஆன்லைன் URL மதிப்பீடு (விருப்பம்)',
+      liveStatus: 'ஆஃப்லைன் ஆய்வு எப்போதும் கிடைக்கும்.',
+      analyzeBtn: 'ஆபத்தை சரிபார்', clearBtn: 'அழி',
+      inputHelp: 'செய்தி நோக்கம், பிராண்ட் பொருத்தம் மற்றும் இணைப்பு அமைப்பை ஆய்வு செய்கிறது.',
+      tryExample: 'உதாரணத்தை முயற்சிக்கவும்', exPhish: '↗ ஃபிஷிங்', exArrest: '⚑ டிஜிட்டல் கைது', exApp: '▧ ஆப் மோசடி', exBenign: '✓ சாதாரண செய்தி',
+      understandKicker: '02 / புரிந்துகொள்ளுங்கள்', understandTitle: 'உங்கள் ஆபத்து சுருக்கம்', resultStateReady: 'சரிபார்க்கத் தயார்',
+      riskIndexLabel: 'ஆபத்து குறியீடு / 100', riskTitleDefault: 'சிறிய எச்சரிக்கை. முழுத் தெளிவு.',
+      riskDescDefault: 'அறிகுறிகளைக் காண செய்தி அல்லது இணைப்பை உள்ளிடவும்.',
+      summaryDefault: 'ஐந்து சோதனைகள். தெளிவான காரணங்கள்.', dlTxt: '↓  அறிக்கை (.txt)',
+      disclaimer: 'இது வழிகாட்டி மதிப்பெண் மட்டுமே, பாதுகாப்பு உத்தரவாதம் அல்ல.',
+      learnKicker: 'டிஜிட்டல் விழிப்புணர்வு', learnTitle: 'மோசடியை அடையாளம் காணுங்கள்.<br><span>பாதுகாப்பாக இருங்கள்.</span>',
+      learnSub: 'மூன்று பொதுவான அச்சுறுத்தல்கள் மற்றும் எளிய பாதுகாப்பு பழக்கங்கள்.',
+      card1Title: 'ஃபிஷிங் & போலி இணைப்புகள்', card1Desc: 'அவசர செய்தி உங்கள் கடவுச்சொல் அல்லது OTP-ஐ திருடும் வலையாக இருக்கலாம்.',
+      card2Title: 'டிஜிட்டல் கைது மோசடி', card2Desc: 'அதிகாரி போல நடித்து மிரட்டி பணம் கேட்கும் மோசடி.',
+      card3Title: 'ஆபத்தான ஆப் தூண்டில்', card3Desc: 'KYC புதுப்பிப்பு என்ற பெயரில் APK நிறுவச் சொல்வார்கள்.',
+      labKicker: 'உண்மை அறிக்கைகள்', labTitle: 'பதிவான மோசடிகள்.<br><span>சோதிக்கவும்.</span>',
+      labSub: 'உண்மையான மோசடி உதாரணங்களைச் சோதித்துப் பாருங்கள்.',
+      benchKicker: 'நேரடி சரிபார்ப்பு', benchTitle: 'சாதனத் துல்லிய அளவீடு',
+      benchSub: '20 சோதனைகளில் துல்லியத்தை நேரடியாகச் சரிபார்க்கவும்.',
+      benchBtn: '▶ 20-வழக்கு சோதனை',
+      howKicker: 'எளிய வடிவமைப்பு', howTitle: 'சந்தேகத்திலிருந்து பாதுகாப்பான நடவடிக்கைக்கு.',
+      step1Title: 'ஒட்டவும்', step1Desc: 'சந்தேக செய்தி அல்லது URL-ஐ உள்ளிடவும்.',
+      step2Title: 'சரிபார்க்கவும்', step2Desc: 'ஐந்து விதிகள் உள்ளூரில் ஆய்வு செய்கின்றன.',
+      step3Title: 'புரிந்துகொள்ளுங்கள்', step3Desc: 'அறிகுறிகள் மற்றும் அடுத்த கட்டத்தைக் காண்க.',
+      reportTitle: 'ஏற்கனவே தகவல் அல்லது பணம் அனுப்பிவிட்டீர்களா?',
+      reportSub: 'உடனே வங்கியைத் தொடர்பு கொள்ளுங்கள் (இந்தியாவில் 1930) மற்றும் புகார் அளிக்கவும்.',
+      reportBtn: 'அதிகாரப்பூர்வ புகார் தளம் ↗', footerTag: 'விழிப்புணர்வுக்காக உருவாக்கப்பட்டது.', safetyGuidance: 'பாதுகாப்பு வழிகாட்டி ↗'
     },
     te: {
+      navAnalyze: 'తనిఖీ', navLibrary: 'భద్రతా లైబ్రరీ', navLab: 'టెస్ట్ ల్యాబ్', navHow: 'ఎలా పనిచేస్తుంది',
+      privacyPill: 'గోప్యమైన డిజైన్',
       eyebrow: 'మీ రోజువారీ సైబర్ భద్రతా సహాయకుడు',
       heroTitle: 'ఆగండి. తనిఖీ చేయండి.<br><span>ఒక అడుగు ముందుండండి.</span>',
       heroSub: 'అనుమానాస్పద సందేశం లేదా తెలియని లింక్ ఉందా?<br>క్లిక్ చేసే ముందు హెచ్చరిక సంకేతాలను గుర్తించండి.',
-      analyzeBtn: 'ప్రమాదాన్ని తనిఖీ చేయండి',
-      clearBtn: 'క్లియర్'
+      tag1: '✧ స్పష్టమైన ఫలితాలు', tag2: '⌁ సైన్-అప్ లేదు', tag3: '◈ పరికరంలోనే విశ్లేషణ',
+      investigateKicker: '01 / విచారణ', investigateTitle: 'ఏది అనుమానాస్పదంగా ఉంది?',
+      modeMsg: '≡  సందేశం / టెక్స్ట్', modeUrl: '↗  వెబ్‌సైట్ లింక్',
+      pasteLabel: 'తనిఖీ చేయవలసిన సందేశాన్ని అతికించండి', pasteBtn: '⎘ అతికించు',
+      stayOnDevice: '⌁ మీ సమాచారం మీ పరికరంలోనే ఉంటుంది',
+      liveCheckLabel: 'ఆన్‌లైన్ URL తనిఖీ (ఐచ్ఛికం)',
+      liveStatus: 'ఆఫ్‌లైన్ విశ్లేషణ ఎల్లప్పుడూ అందుబాటులో ఉంటుంది.',
+      analyzeBtn: 'ప్రమాదాన్ని తనిఖీ చేయండి', clearBtn: 'క్లియర్',
+      inputHelp: 'సందేశ ఉద్దేశ్యం, బ్రాండ్ సరిపోలిక మరియు లింక్ నిర్మాణాన్ని తనిఖీ చేస్తుంది.',
+      tryExample: 'ఉదాహరణ ప్రయత్నించండి', exPhish: '↗ ఫిషింగ్', exArrest: '⚑ డిజిటల్ అరెస్ట్', exApp: '▧ యాప్ మోసం', exBenign: '✓ సాధారణ సందేశం',
+      understandKicker: '02 / అర్థం చేసుకోండి', understandTitle: 'మీ ప్రమాద సారాంశం', resultStateReady: 'తనిఖీకి సిద్ధం',
+      riskIndexLabel: 'ప్రమాద సూచిక / 100', riskTitleDefault: 'కొంచెం జాగ్రత్త. పూర్తి స్పష్టత.',
+      riskDescDefault: 'సూచనలు మరియు తదుపరి చర్యలను చూడటానికి సందేశం లేదా లింక్ జోడించండి.',
+      summaryDefault: 'ఐదు తనిఖీలు. స్పష్టమైన కారణాలు.', dlTxt: '↓  నివేదిక (.txt)',
+      disclaimer: 'ఇది సూచిక స్కోరు మాత్రమే, భద్రతకు హామీ కాదు.',
+      learnKicker: 'డిజిటల్ అవగాహన', learnTitle: 'మోసాన్ని గుర్తించండి.<br><span>జాగ్రత్తగా ఉండండి.</span>',
+      learnSub: 'మూడు సాధారణ ముప్పులు మరియు సురక్షిత అలవాట్లు.',
+      card1Title: 'ఫిషింగ్ & నకిలీ లింక్‌లు', card1Desc: 'తెలిసిన పేరు లేదా అత్యవసర సందేశం మీ పాస్‌వర్డ్ లేదా OTP దొంగిలించే ఉచ్చు కావచ్చు.',
+      card2Title: 'డిజిటల్ అరెస్ట్ మోసం', card2Desc: 'అధికారిగా నటించి కేసు భయంతో డబ్బు డిమాండ్ చేస్తారు.',
+      card3Title: 'ప్రమాదకర యాప్ ఆశ', card3Desc: 'KYC అప్‌డేట్ పేరుతో APK ఇన్‌స్టాల్ చేయమని అడుగుతారు.',
+      labKicker: 'నివేదిత మోసాలు / ల్యాబ్', labTitle: 'నమోదైన మోసాలు.<br><span>పరీక్షించండి.</span>',
+      labSub: 'అధికారిక సూచనలు మరియు నిజమైన ఉదాహరణలతో పరీక్ష.',
+      benchKicker: 'ప్రత్యక్ష ధృవీకరణ', benchTitle: 'ఖచ్చితత్వ బెంచ్‌మార్క్',
+      benchSub: 'బ్రౌజర్‌లో 20 కేసులతో ఖచ్చితత్వాన్ని తనిఖీ చేయండి.',
+      benchBtn: '▶ 20-కేసుల స్వీయ-పరీక్ష',
+      howKicker: 'సరళమైన డిజైన్', howTitle: 'సందేహం నుండి సురక్షిత చర్యకు.',
+      step1Title: 'అతికించండి', step1Desc: 'అనుమానాస్పద సందేశం లేదా URL నమోదు చేయండి.',
+      step2Title: 'తనిఖీ చేయండి', step2Desc: 'ఐదు నియమాలు స్థానికంగా తనిఖీ చేస్తాయి.',
+      step3Title: 'అర్థం చేసుకోండి', step3Desc: 'హైలైట్ చేసిన సంకేతాలు మరియు సురక్షిత చర్యలను చూడండి.',
+      reportTitle: 'ఇప్పటికే సమాచారం లేదా డబ్బు పంపారా?',
+      reportSub: 'వెంటనే మీ బ్యాంక్‌ను సంప్రదించండి (భారతదేశంలో 1930 కు కాల్ చేయండి) మరియు ఫిర్యాదు చేయండి.',
+      reportBtn: 'అధికారిక పోర్టల్ ↗', footerTag: 'అవగాహన కోసం రూపొందించబడింది.', safetyGuidance: 'భద్రతా మార్గదర్శి ↗'
     }
   };
 
   const langSelect = $('lang-select');
   if (langSelect) {
     langSelect.addEventListener('change', () => {
-      const dict = I18N[langSelect.value] || I18N.en;
+      const lang = langSelect.value;
+      document.documentElement.lang = lang;
+      const dict = I18N[lang] || I18N.en;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.dataset.i18n;
         if (!dict[key]) return;
-        if (key === 'heroTitle' || key === 'heroSub') el.innerHTML = dict[key];
-        else el.textContent = dict[key];
+        if (key === 'heroTitle' || key === 'heroSub' || key === 'summaryDefault' || key === 'learnTitle' || key === 'learnSub' || key === 'labTitle') {
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
       });
     });
   }
@@ -614,13 +786,26 @@
 
   renderHistory();
 
-  // Soft green interactive cursor-following glow (desktop only)
+  // Rich fluid 2D background cursor glow (lerped for smooth liquid motion, strictly behind content)
   const glow = document.createElement('div');
   glow.className = 'cursor-glow';
   document.body.prepend(glow);
+  let targetX = -400, targetY = -400, curX = -400, curY = -400, rafId = null;
+  function updateGlow() {
+    curX += (targetX - curX) * 0.16;
+    curY += (targetY - curY) * 0.16;
+    glow.style.setProperty('--cx', `${curX.toFixed(1)}px`);
+    glow.style.setProperty('--cy', `${curY.toFixed(1)}px`);
+    if (Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
+      rafId = requestAnimationFrame(updateGlow);
+    } else {
+      rafId = null;
+    }
+  }
   window.addEventListener('pointermove', (e) => {
-    glow.style.setProperty('--cx', `${e.clientX}px`);
-    glow.style.setProperty('--cy', `${e.clientY}px`);
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!rafId) rafId = requestAnimationFrame(updateGlow);
   }, { passive: true });
 
   // Subtle scroll-reveal transitions
