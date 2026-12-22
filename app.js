@@ -641,7 +641,7 @@
       render(latest, inputText);
       saveHistory(inputText.trim(), latest);
       const panelRect = $('result-panel').getBoundingClientRect();
-      if (panelRect.top >= window.innerHeight * 0.72) {
+      if (panelRect.top < 0 || panelRect.top >= window.innerHeight * 0.72) {
         $('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       if ($('live-check').checked) {
@@ -719,7 +719,6 @@
       setMode('message');
       input.value = item;
       input.dispatchEvent(new Event('input', { bubbles: true }));
-      $('analyzer').scrollIntoView({ behavior: 'smooth' });
       $('scan-form').requestSubmit();
     })
   );
