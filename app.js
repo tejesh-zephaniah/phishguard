@@ -640,6 +640,10 @@
       latest = window.PhishGuard.analyze(inputText, mode);
       render(latest, inputText);
       saveHistory(inputText.trim(), latest);
+      const panelRect = $('result-panel').getBoundingClientRect();
+      if (panelRect.top >= window.innerHeight * 0.72) {
+        $('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       if ($('live-check').checked) {
         const urls = mode === 'url' ? [inputText.trim()] : extractUrls(inputText);
         await checkReputation(urls);

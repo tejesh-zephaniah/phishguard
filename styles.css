@@ -101,11 +101,11 @@ p { color: var(--muted); }
                     linear-gradient(90deg, rgba(148, 163, 184, 0.28) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, black 35%, transparent 100%);
-  animation: gridRhythm 10s ease-in-out infinite alternate;
+  animation: gridMove 14s linear infinite;
 }
-@keyframes gridRhythm {
-  0% { opacity: 0.13; transform: translate3d(0, 0, 0); }
-  100% { opacity: 0.24; transform: translate3d(-12px, 14px, 0); }
+@keyframes gridMove {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 56px 56px, 56px 56px; }
 }
 
 .nav {
@@ -772,11 +772,15 @@ footer p, footer > a:last-child { font-size: 10.5px; color: #839ba8; }
   .report-strip { align-items: start; flex-direction: column; gap: 14px; }
   .report-strip > div { align-items: start; }
   .segmented button, .primary, .clear, .case-test, .report-button { min-height: 44px; }
+  .examples > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .examples button { width: 100%; text-align: center; padding: 10px 8px; }
+  .scan-actions { gap: 8px; }
   footer { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
 @media (max-width: 480px) {
   .rule-list, .learn-grid, .benchmark-grid { grid-template-columns: 1fr; }
-  .scan-actions, .report-actions, .case-actions { flex-direction: column; align-items: stretch; }
+  .scan-actions { display: grid; grid-template-columns: 1.5fr 1fr; }
+  .report-actions, .case-actions { flex-direction: column; align-items: stretch; }
   .case-actions a { text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
