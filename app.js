@@ -614,7 +614,16 @@
 
   renderHistory();
 
-  // Subtle scroll-reveal transitions (Apple-style ease, no blur/scale exaggeration)
+  // Soft green interactive cursor-following glow (desktop only)
+  const glow = document.createElement('div');
+  glow.className = 'cursor-glow';
+  document.body.prepend(glow);
+  window.addEventListener('pointermove', (e) => {
+    glow.style.setProperty('--cx', `${e.clientX}px`);
+    glow.style.setProperty('--cy', `${e.clientY}px`);
+  }, { passive: true });
+
+  // Subtle scroll-reveal transitions
   const revealTargets = document.querySelectorAll('.learn, .how, .report-strip, .learn-card');
   revealTargets.forEach((el, idx) => {
     el.classList.add('reveal-on-scroll');
