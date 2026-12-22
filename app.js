@@ -614,21 +614,12 @@
 
   renderHistory();
 
-  // Apple-style cursor-tracking liquid specular sheen on glass cards
-  document.querySelectorAll('.glass').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
-  });
-
-  // Apple-style staggered scroll-reveal transitions
+  // Subtle scroll-reveal transitions (Apple-style ease, no blur/scale exaggeration)
   const revealTargets = document.querySelectorAll('.learn, .how, .report-strip, .learn-card');
   revealTargets.forEach((el, idx) => {
     el.classList.add('reveal-on-scroll');
     if (el.classList.contains('learn-card')) {
-      el.style.transitionDelay = `${(idx % 3) * 75}ms`;
+      el.style.transitionDelay = `${(idx % 3) * 60}ms`;
     }
   });
   if ('IntersectionObserver' in window) {
@@ -641,7 +632,7 @@
           }
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealTargets.forEach((el) => io.observe(el));
   } else {
