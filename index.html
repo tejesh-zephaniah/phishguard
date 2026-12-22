@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09121c">
+  <meta name="description" content="Check suspicious messages and links. Understand phishing, digital arrest scams and risky app-installation requests with explainable risk scoring.">
+  <title>PhishGuard — Think before you trust.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="grid-bg"></div>
+
+  <header class="nav">
+    <a class="brand" href="#" aria-label="PhishGuard home">
+      <span class="brand-mark">✦</span> Phish<span>Guard</span><span class="brand-dot"></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#analyzer" class="active">Analyze</a>
+      <a href="#learn">Safety library</a>
+      <a href="#real-tests">Test lab</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <span class="privacy-pill"><span></span> Private by design</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR EVERYDAY CYBER SAFETY COMPANION</div>
+        <h1>Pause. Check.<br><span>Stay one step ahead.</span></h1>
+        <p>A suspicious message? An unfamiliar link?<br>Spot the warning signs before you click, share or pay.</p>
+        <div class="hero-tags">
+          <span>✧ Explainable results</span>
+          <span>⌁ No sign-up</span>
+          <span>◈ On-device analysis</span>
+          <span>⊕ Hindi &amp; English</span>
+        </div>
+      </div>
+      <div class="shield-scene" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="shield-shadow"></div>
+        <div class="shield-3d">
+          <svg viewBox="0 0 180 205">
+            <defs>
+              <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#c7ffee" stop-opacity=".8"/>
+                <stop offset=".45" stop-color="#51d6ba" stop-opacity=".2"/>
+                <stop offset="1" stop-color="#59e9ff" stop-opacity=".55"/>
+              </linearGradient>
+            </defs>
+            <path d="M90 12 162 40v62c0 40-33 70-72 91-39-21-72-51-72-91V40Z" fill="url(#s)" stroke="#8dfbda" stroke-width="2"/>
+            <path d="M90 28 148 51v51c0 32-27 57-58 75-31-18-58-43-58-75V51Z" fill="#12393c" fill-opacity=".45" stroke="#c9ffed" stroke-opacity=".4"/>
+            <path d="m60 99 21 21 43-46" stroke="#cffff0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="float-label float-one">✦ <span>Think before you trust</span></div>
+        <div class="float-label float-two"><span class="tiny-dot"></span> Awareness is your best defence</div>
+        <span class="spark spark-one">+</span>
+        <span class="spark spark-two">✧</span>
+      </div>
+    </section>
+
+    <section id="analyzer" class="workspace" aria-label="Risk analyzer">
+      <div class="glass input-panel">
+        <div class="panel-top">
+          <div>
+            <div class="section-kicker">01 / INVESTIGATE</div>
+            <h2>What looks suspicious?</h2>
+          </div>
+          <span class="small-icon">⌘</span>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Input type">
+          <button type="button" data-mode="message" class="selected" aria-pressed="true">≡ &nbsp; Message / text</button>
+          <button type="button" data-mode="url" aria-pressed="false">↗ &nbsp; Website link</button>
+        </div>
+
+        <form id="scan-form">
+          <div class="label-row">
+            <label for="suspect" id="input-label">Paste the message you want to check</label>
+            <button type="button" id="paste-button" class="paste-btn">⎘ Paste</button>
+          </div>
+          <div class="textarea-wrap">
+            <textarea id="suspect" maxlength="10000" spellcheck="false" placeholder="Paste a suspicious SMS, WhatsApp message, email or website link here…" aria-describedby="input-help input-error"></textarea>
+            <div class="textarea-bottom">
+              <span>⌁ Your input stays on this device</span>
+              <span id="char-count">0 / 10,000</span>
+            </div>
+          </div>
+          <div id="input-error" role="alert"></div>
+
+          <div class="live-lookup-box">
+            <label>
+              <input id="live-check" type="checkbox">
+              Check URL reputation online (optional; sends only the URL to companion server)
+            </label>
+            <p id="live-status" aria-live="polite">Offline analysis is always available. Online lookup checks Google Safe Browsing / DNS when the companion server is running.</p>
+          </div>
+
+          <div class="scan-actions">
+            <button class="primary" type="submit" id="scan-button"><span>Analyze risk</span><span>↗</span></button>
+            <button class="clear" type="button" id="clear-button">Clear</button>
+          </div>
+          <p id="input-help" class="helper">Checks message intent, brand consistency, URL entropy, homoglyphs and app lures. Links are never opened.</p>
+        </form>
+
+        <div class="examples">
+          <span>TRY AN EXAMPLE</span>
+          <div>
+            <button type="button" data-example="phishing">↗ Phishing</button>
+            <button type="button" data-example="arrest">⚑ Digital arrest</button>
+            <button type="button" data-example="app">▧ App scam</button>
+            <button type="button" data-example="benign">✓ Everyday message</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="glass result-panel" id="result-panel" aria-live="polite" aria-atomic="true">
+        <div class="panel-top">
+          <div>
+            <div class="section-kicker">02 / UNDERSTAND</div>
+            <h2>Your risk snapshot</h2>
+          </div>
+          <span class="result-state" id="result-state">Ready to check</span>
+        </div>
+
+        <div class="dial-wrap">
+          <div class="dial" id="dial">
+            <div class="dial-core">
+              <span id="score">—</span>
+              <small>RISK INDEX / 100</small>
+            </div>
+          </div>
+          <div class="dial-orbit"></div>
+        </div>
+
+        <div class="result-heading">
+          <h3 id="risk-title">A little caution. A lot of clarity.</h3>
+          <p id="risk-description">Add a message or link to see its risk indicators and what to do next.</p>
+        </div>
+
+        <div id="intent-card" class="intent-card" hidden>
+          <span id="intent-badge" class="intent-badge"></span>
+          <p id="intent-goal"></p>
+          <p id="intent-advice" style="margin-top:6px;color:#8bf2cd"></p>
+        </div>
+
+        <div class="risk-scale">
+          <span>LOW <i></i> 0–24</span>
+          <span>MEDIUM <i></i> 25–59</span>
+          <span>HIGH <i></i> 60–100</span>
+        </div>
+
+        <div id="result-summary" class="result-summary">
+          <span>◇</span>
+          <p>Five checks. Clear reasons.<br>No mystery verdicts.</p>
+        </div>
+
+        <div class="report-actions">
+          <button type="button" id="download-txt" class="report-button" hidden>↓ &nbsp; Report (.txt)</button>
+          <button type="button" id="download-json" class="report-button secondary" hidden>{ } &nbsp; JSON</button>
+        </div>
+        <p class="result-disclaimer">An indicative score, not a guarantee of safety or a malware scan.</p>
+      </aside>
+    </section>
+
+    <section id="history-strip" class="glass history-strip" hidden>
+      <div class="history-head">
+        <h3>Recent checks (saved only on this device)</h3>
+        <button type="button" id="history-clear" class="history-clear">Clear history</button>
+      </div>
+      <div id="history-items" class="history-items"></div>
+    </section>
+
+    <section id="details" class="glass details" hidden>
+      <div class="panel-top">
+        <div>
+          <div class="section-kicker">THE WHY BEHIND YOUR SCORE</div>
+          <h2>Signals, explained.</h2>
+        </div>
+        <span id="match-count" class="badge"></span>
+      </div>
+
+      <div id="template-pill" class="template-pill" hidden></div>
+
+      <div id="highlight-box" class="highlight-box" hidden>
+        <h3>Highlighted warning signs in your input</h3>
+        <div id="highlight-text" class="highlight-text"></div>
+      </div>
+
+      <div id="rule-list" class="rule-list"></div>
+
+      <div class="detail-bottom">
+        <div>
+          <h3>What to do next</h3>
+          <ul id="next-steps"></ul>
+        </div>
+        <div id="url-details">
+          <h3>Link forensics (offline)</h3>
+          <div id="url-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" class="learn">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">BUILD YOUR DIGITAL INSTINCTS</div>
+          <h2>Know the scam.<br><span>Break the pattern.</span></h2>
+        </div>
+        <p>Three common threats. A few simple habits<br>that make a real difference.</p>
+      </div>
+      <div class="learn-grid">
+        <article class="glass learn-card">
+          <div class="learn-icon mint">↗</div>
+          <span class="card-number">01</span>
+          <h3>Phishing &amp; deceptive links</h3>
+          <p>A familiar logo or urgent message can hide a request for your password, OTP or money.</p>
+          <details>
+            <summary>Know the warning signs <span>+</span></summary>
+            <ul>
+              <li>Requests to share passwords or one-time codes.</li>
+              <li>Brand names placed inside an unrelated website address.</li>
+              <li>Unexpected deadlines and threats of account suspension.</li>
+            </ul>
+            <p>Open the official app or type the known website address yourself.</p>
+          </details>
+        </article>
+        <article class="glass learn-card">
+          <div class="learn-icon violet">⚑</div>
+          <span class="card-number">02</span>
+          <h3>Digital arrest scams</h3>
+          <p>Someone claims to be an official, frightens you with a case, then demands money or secrecy.</p>
+          <details>
+            <summary>Take back control <span>+</span></summary>
+            <ul>
+              <li>End the call and verify the claim through an official channel.</li>
+              <li>Do not send money to a “safe” or “verification” account.</li>
+              <li>Speak to someone you trust before taking action.</li>
+            </ul>
+            <p>Report suspected cybercrime through India’s official reporting portal (1930 / cybercrime.gov.in).</p>
+          </details>
+        </article>
+        <article class="glass learn-card">
+          <div class="learn-icon blue">▧</div>
+          <span class="card-number">03</span>
+          <h3>Malicious app lures</h3>
+          <p>A “KYC update” or support request asks you to install an APK or give remote access.</p>
+          <details>
+            <summary>Keep your device yours <span>+</span></summary>
+            <ul>
+              <li>Avoid app files sent through unexpected messages.</li>
+              <li>Never disable Google Play Protect at a stranger’s request.</li>
+              <li>Watch out for Accessibility, SMS, or Screen-Share permissions.</li>
+            </ul>
+            <p>This scanner flags installation lures; it does not inspect binary app files.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="real-tests" class="learn">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">REAL REPORTS / TEST LAB</div>
+          <h2>Reported scams.<br><span>Test the detector.</span></h2>
+        </div>
+        <p>Source-backed examples and clearly labelled reconstructions. Defanged links are never opened.</p>
+      </div>
+      <div class="learn-grid">
+        <article class="glass learn-card">
+          <div class="section-kicker">Reported text excerpt</div>
+          <h3>FTC parcel text (2020)</h3>
+          <p style="overflow-wrap:anywhere">Thomas, we came across a parcel from March pending for you. Kindly claim ownership and schedule for delivery here: [link omitted]</p>
+          <div class="case-actions">
+            <a href="https://consumer.ftc.gov/consumer-alerts/2020/09/heard-about-waiting-package-phishing-scam" target="_blank" rel="noopener noreferrer">Read source</a>
+            <button type="button" class="case-test" data-case="0">Test in analyzer</button>
+          </div>
+        </article>
+        <article class="glass learn-card">
+          <div class="section-kicker">Reported consumer message; link defanged</div>
+          <h3>FedEx delivery text (2020)</h3>
+          <p style="overflow-wrap:anywhere">Hey Kathleen, this is Todd from Fedex. I've tried to deliver your item twice, but to no avail. Can you please schedule here: az5tz[.]com/kMH0Lb4ZdI</p>
+          <div class="case-actions">
+            <a href="https://consumer.ftc.gov/comment/84692" target="_blank" rel="noopener noreferrer">Read source</a>
+            <button type="button" class="case-test" data-case="1">Test in analyzer</button>
+          </div>
+        </article>
+        <article class="glass learn-card">
+          <div class="section-kicker">Reconstructed from official advisory</div>
+          <h3>USPS package scam (2025)</h3>
+          <p style="overflow-wrap:anywhere">USPS: Your package delivery failed because of an address issue. Update your shipping details using the link in this message to reschedule delivery.</p>
+          <div class="case-actions">
+            <a href="https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams" target="_blank" rel="noopener noreferrer">Read source</a>
+            <button type="button" class="case-test" data-case="2">Test in analyzer</button>
+          </div>
+        </article>
+        <article class="glass learn-card">
+          <div class="section-kicker">Reconstructed from official advisory</div>
+          <h3>India digital arrest scam (2025)</h3>
+          <p style="overflow-wrap:anywhere">This is the CBI. Your Aadhaar has been linked to money laundering. You are under digital arrest and must remain on video call. Transfer money to a safe account immediately.</p>
+          <div class="case-actions">
+            <a href="https://cybercrime.gov.in/pdf/Advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf" target="_blank" rel="noopener noreferrer">Read source</a>
+            <button type="button" class="case-test" data-case="3">Test in analyzer</button>
+          </div>
+        </article>
+        <article class="glass learn-card">
+          <div class="section-kicker">Representative test, not a verified incident transcript</div>
+          <h3>WhatsApp KYC APK lure</h3>
+          <p style="overflow-wrap:anywhere">Install the attached KYC-update.apk immediately to prevent your account from being blocked. Disable Play Protect and enter your OTP to verify your account.</p>
+          <div class="case-actions">
+            <a href="https://cybercrime.gov.in/Webform/Advisory.aspx" target="_blank" rel="noopener noreferrer">Read source</a>
+            <button type="button" class="case-test" data-case="4">Test in analyzer</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="glass benchmark-box" id="benchmark-box">
+        <div class="benchmark-head">
+          <div>
+            <div class="section-kicker">LIVE EVIDENCE &amp; VERIFICATION</div>
+            <h3>On-device accuracy benchmark</h3>
+            <p>Run 20 real-world scams and tricky benign messages right in your browser to verify Precision, Recall, and False Positive Rate live.</p>
+          </div>
+          <button type="button" id="run-benchmark" class="case-test">▶ Run 20-case self-test</button>
+        </div>
+        <div id="benchmark-results" class="benchmark-results" hidden></div>
+      </div>
+    </section>
+
+    <section class="glass how" id="how-it-works">
+      <div>
+        <div class="section-kicker">SIMPLE BY DESIGN</div>
+        <h2>From doubt to a next step.</h2>
+      </div>
+      <ol>
+        <li><b>01</b><div><h3>Paste</h3><p>Add a suspicious message or URL (English, Hinglish, or Hindi).</p></div></li>
+        <li><b>02</b><div><h3>Check</h3><p>Five weighted groups plus URL forensics, brand consistency, and n-gram similarity inspect it locally.</p></div></li>
+        <li><b>03</b><div><h3>Understand</h3><p>See highlighted warning signs, the attacker's likely goal, and safer actions.</p></div></li>
+      </ol>
+      <details class="methodology">
+        <summary>How is the score calculated?</summary>
+        <p>Each detected group contributes once: sensitive-information or payment requests +30; urgency +20; authority threats +45; deceptive URL indicators +25; risky installations +40. Additional URL lexical and brand-mismatch bonuses apply when deceptive links are found. Combined scores are capped at 100 (0–24 Low, 25–59 Medium, 60–100 High). Scores are heuristic indicators, not probabilities.</p>
+      </details>
+      <details class="methodology">
+        <summary>Research &amp; techniques powering PhishGuard (from the Project Report)</summary>
+        <div class="ref-grid">
+          <div class="ref-item">
+            <strong>Brand-Context Consistency (Liu et al., 2024; Marchal et al., 2015)</strong>
+            Cross-checks brands mentioned in the message (e.g., FedEx, SBI, PayPal) against the link's actual registered domain (eTLD+1).
+          </div>
+          <div class="ref-item">
+            <strong>URL Lexical &amp; Entropy Forensics (URLNet, 2018; PhishStorm, 2014)</strong>
+            Measures Shannon entropy of paths/hosts, subdomain depth, IP hosts, open redirects, and sensitive query parameters.
+          </div>
+          <div class="ref-item">
+            <strong>Homoglyph &amp; Typosquatting Defense (Ji et al., 2025; Phishpedia, 2021)</strong>
+            Detects Cyrillic/Greek lookalike characters, zero-width evasion, punycode, and Damerau-Levenshtein typosquatting.
+          </div>
+          <div class="ref-item">
+            <strong>Intention Inference &amp; N-Gram Similarity (PhishIntentionLLM, 2025; PhishSim, 2022)</strong>
+            Identifies the attacker's likely goal and computes character 3-gram Jaccard similarity against known scam archetypes.
+          </div>
+          <div class="ref-item">
+            <strong>Explainable App &amp; Permission Lures (DREBIN, 2014)</strong>
+            Flags APK sideloading, Play Protect disablement, remote-access apps (AnyDesk/TeamViewer), and risky Android permissions.
+          </div>
+          <div class="ref-item">
+            <strong>Privacy-First &amp; AI-Phishing Cues (Daoud et al., 2026; Sivaneswaran et al., 2026)</strong>
+            Runs 100% on-device by default while catching polished coercion, secrecy, and artificial-urgency persuasion tactics.
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="report-strip">
+      <div>
+        <span>✦</span>
+        <div>
+          <h3>Already shared information or sent money?</h3>
+          <p>Contact your bank through an official channel (call 1930 in India) and report the incident promptly.</p>
+        </div>
+      </div>
+      <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">Official reporting portal ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#">✦ Phish<span>Guard</span></a>
+    <p>Built for awareness. Designed for everyday decisions.</p>
+    <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2020570" target="_blank" rel="noopener noreferrer">Safety guidance ↗</a>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

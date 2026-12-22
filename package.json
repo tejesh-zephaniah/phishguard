@@ -1,0 +1,18 @@
+{
+  "name": "phishguard-platform",
+  "version": "2.0.0",
+  "description": "PhishGuard — Cyber Security Awareness Platform for Phishing, Digital Arrest Scams and Malicious Applications",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/engine.test.js"
+  },
+  "keywords": [
+    "phishing",
+    "cybersecurity",
+    "digital-arrest",
+    "threat-intelligence",
+    "awareness"
+  ],
+  "license": "MIT"
+}
