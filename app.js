@@ -786,50 +786,118 @@
 
   renderHistory();
 
-  // Flowing, velocity-morphing 2D background glow (strictly behind cards & text)
-  const glow = document.createElement('div');
-  glow.className = 'cursor-glow';
-  const blobA = document.createElement('div');
-  blobA.className = 'glow-blob glow-blob-a';
-  const blobB = document.createElement('div');
-  blobB.className = 'glow-blob glow-blob-b';
-  glow.append(blobB, blobA);
-  document.body.prepend(glow);
-
-  let targetX = window.innerWidth * 0.65;
-  let targetY = window.innerHeight * 0.35;
-  let ax = targetX, ay = targetY, bx = targetX, by = targetY;
-
-  function animateFlowingGlow(t) {
-    const prevAx = ax, prevAy = ay;
-    ax += (targetX - ax) * 0.09;
-    ay += (targetY - ay) * 0.09;
-    bx += (targetX - bx) * 0.045;
-    by += (targetY - by) * 0.045;
-
-    const vx = ax - prevAx;
-    const vy = ay - prevAy;
-    const speed = Math.min(28, Math.hypot(vx, vy));
-    const angle = Math.atan2(vy, vx) * (180 / Math.PI);
-    const stretch = 1 + speed * 0.022;
-    const squash = Math.max(0.74, 1 - speed * 0.009);
-    const breathe = 1 + Math.sin(t * 0.0018) * 0.08;
-
-    blobA.style.transform =
-      `translate3d(${(ax - 170).toFixed(1)}px, ${(ay - 120).toFixed(1)}px, 0) ` +
-      `rotate(${angle.toFixed(1)}deg) scale(${(stretch * breathe).toFixed(3)}, ${(squash * breathe).toFixed(3)})`;
-    blobB.style.transform =
-      `translate3d(${(bx - 220).toFixed(1)}px, ${(by - 150).toFixed(1)}px, 0) ` +
-      `rotate(${(angle * 0.6 + Math.sin(t * 0.001) * 18).toFixed(1)}deg) scale(${(1.06 - Math.cos(t * 0.0015) * 0.07).toFixed(3)})`;
-
-    requestAnimationFrame(animateFlowingGlow);
-  }
-  requestAnimationFrame(animateFlowingGlow);
+  // Lightweight Three.js fluid ShaderMaterial background glow (with CSS blob fallback if offline)
+  let targetX = 0.65, targetY = 0.65;
+  let curX = targetX, curY = targetY;
+  let velX = 0, velY = 0;
 
   window.addEventListener('pointermove', (e) => {
-    targetX = e.clientX;
-    targetY = e.clientY;
+    targetX = e.clientX / Math.max(1, window.innerWidth);
+    targetY = 1.0 - e.clientY / Math.max(1, window.innerHeight);
   }, { passive: true });
+
+  const canUseThree =
+    typeof window.THREE !== 'undefined' &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let startedThree = false;
+  if (canUseThree) {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'bg-canvas';
+      document.body.prepend(canvas);
+
+      const renderer = new window.THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new window.THREE.Scene();
+      const camera = new window.THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const uniforms = {
+        u_time: { value: 0 },
+        u_res: { value: new window.THREE.Vector2(window.innerWidth, window.innerHeight) },
+        u_mouse: { value: new window.THREE.Vector2(curX, curY) },
+        u_vel: { value: new window.THREE.Vector2(0, 0) }
+      };
+
+      const material = new window.THREE.ShaderMaterial({
+        transparent: true,
+        uniforms,
+        vertexShader: `void main(){ gl_Position = vec4(position, 1.0); }`,
+        fragmentShader: `
+          uniform float u_time;
+          uniform vec2 u_res;
+          uniform vec2 u_mouse;
+          uniform vec2 u_vel;
+          void main() {
+            vec2 uv = gl_FragCoord.xy / u_res;
+            float aspect = u_res.x / max(1.0, u_res.y);
+            vec2 p = vec2((uv.x - u_mouse.x) * aspect, uv.y - u_mouse.y);
+            float swirl = sin(p.x * 5.5 + u_time * 1.4) * cos(p.y * 5.5 - u_time * 1.1) * 0.06;
+            vec2 warped = p + vec2(swirl, -swirl) - u_vel * 1.8;
+            float d1 = length(warped);
+            float d2 = length(p + vec2(sin(u_time * 0.7) * 0.12, cos(u_time * 0.6) * 0.12));
+            float g1 = exp(-d1 * d1 * 6.5);
+            float g2 = exp(-d2 * d2 * 3.2);
+            vec3 emerald = vec3(0.20, 0.83, 0.60);
+            vec3 sky = vec3(0.18, 0.62, 0.98);
+            vec3 col = emerald * g1 * 0.55 + sky * g2 * 0.30;
+            float alpha = clamp(g1 * 0.55 + g2 * 0.28, 0.0, 0.65);
+            gl_FragColor = vec4(col, alpha);
+          }
+        `
+      });
+
+      scene.add(new window.THREE.Mesh(new window.THREE.PlaneGeometry(2, 2), material));
+
+      window.addEventListener('resize', () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        uniforms.u_res.value.set(window.innerWidth, window.innerHeight);
+      });
+
+      const clock = new window.THREE.Clock();
+      function renderGlow() {
+        const prevX = curX, prevY = curY;
+        curX += (targetX - curX) * 0.1;
+        curY += (targetY - curY) * 0.1;
+        velX = velX * 0.85 + (curX - prevX) * 0.6;
+        velY = velY * 0.85 + (curY - prevY) * 0.6;
+        uniforms.u_time.value = clock.getElapsedTime();
+        uniforms.u_mouse.value.set(curX, curY);
+        uniforms.u_vel.value.set(velX, velY);
+        renderer.render(scene, camera);
+        requestAnimationFrame(renderGlow);
+      }
+      requestAnimationFrame(renderGlow);
+      startedThree = true;
+    } catch {
+      startedThree = false;
+    }
+  }
+
+  if (!startedThree) {
+    const glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    const blobA = document.createElement('div');
+    blobA.className = 'glow-blob glow-blob-a';
+    const blobB = document.createElement('div');
+    blobB.className = 'glow-blob glow-blob-b';
+    glow.append(blobB, blobA);
+    document.body.prepend(glow);
+
+    let ax = window.innerWidth * 0.65, ay = window.innerHeight * 0.35;
+    function animateFallback(t) {
+      const tx = targetX * window.innerWidth;
+      const ty = (1 - targetY) * window.innerHeight;
+      ax += (tx - ax) * 0.1;
+      ay += (ty - ay) * 0.1;
+      const breathe = 1 + Math.sin(t * 0.002) * 0.08;
+      blobA.style.transform = `translate3d(${(ax - 170).toFixed(1)}px, ${(ay - 120).toFixed(1)}px, 0) scale(${breathe.toFixed(3)})`;
+      blobB.style.transform = `translate3d(${(ax - 220).toFixed(1)}px, ${(ay - 150).toFixed(1)}px, 0) scale(${(1.05).toFixed(3)})`;
+      requestAnimationFrame(animateFallback);
+    }
+    requestAnimationFrame(animateFallback);
+  }
 
   // Subtle scroll-reveal transitions
   const revealTargets = document.querySelectorAll('.learn, .how, .report-strip, .learn-card');
