@@ -786,7 +786,7 @@
 
   renderHistory();
 
-  // Lightweight Three.js fluid ShaderMaterial background glow (with CSS blob fallback if offline)
+  // Lightweight zero-dependency WebGL GLSL fluid background glow (with CSS fallback)
   let targetX = 0.65, targetY = 0.65;
   let curX = targetX, curY = targetY;
   let velX = 0, velY = 0;
@@ -796,86 +796,97 @@
     targetY = 1.0 - e.clientY / Math.max(1, window.innerHeight);
   }, { passive: true });
 
-  const canUseThree =
-    typeof window.THREE !== 'undefined' &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let startedThree = false;
-  if (canUseThree) {
+  let startedWebGL = false;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     try {
       const canvas = document.createElement('canvas');
       canvas.className = 'bg-canvas';
-      document.body.prepend(canvas);
+      const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
+      if (gl) {
+        document.body.prepend(canvas);
+        const compile = (type, src) => {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        };
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, 'attribute vec2 a_pos;void main(){gl_Position=vec4(a_pos,0.0,1.0);}'));
+        gl.attachShader(
+          prog,
+          compile(
+            gl.FRAGMENT_SHADER,
+            `precision mediump float;
+             uniform float u_time;
+             uniform vec2 u_res;
+             uniform vec2 u_mouse;
+             uniform vec2 u_vel;
+             void main() {
+               vec2 uv = gl_FragCoord.xy / u_res;
+               float aspect = u_res.x / max(1.0, u_res.y);
+               vec2 p = vec2((uv.x - u_mouse.x) * aspect, uv.y - u_mouse.y);
+               float swirl = sin(p.x * 5.2 + u_time * 1.4) * cos(p.y * 5.2 - u_time * 1.1) * 0.065;
+               vec2 warped = p + vec2(swirl, -swirl) - u_vel * 2.2;
+               float d1 = length(warped);
+               float d2 = length(p + vec2(sin(u_time * 0.7) * 0.14, cos(u_time * 0.6) * 0.14));
+               float g1 = exp(-d1 * d1 * 5.8);
+               float g2 = exp(-d2 * d2 * 2.8);
+               vec3 emerald = vec3(0.20, 0.83, 0.60);
+               vec3 sky = vec3(0.18, 0.62, 0.98);
+               vec3 col = emerald * g1 * 0.58 + sky * g2 * 0.32;
+               float alpha = clamp(g1 * 0.58 + g2 * 0.30, 0.0, 0.68);
+               gl_FragColor = vec4(col, alpha);
+             }`
+          )
+        );
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
 
-      const renderer = new window.THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(window.innerWidth, window.innerHeight);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'a_pos');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-      const scene = new window.THREE.Scene();
-      const camera = new window.THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      const uniforms = {
-        u_time: { value: 0 },
-        u_res: { value: new window.THREE.Vector2(window.innerWidth, window.innerHeight) },
-        u_mouse: { value: new window.THREE.Vector2(curX, curY) },
-        u_vel: { value: new window.THREE.Vector2(0, 0) }
-      };
+        const uTime = gl.getUniformLocation(prog, 'u_time');
+        const uRes = gl.getUniformLocation(prog, 'u_res');
+        const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+        const uVel = gl.getUniformLocation(prog, 'u_vel');
 
-      const material = new window.THREE.ShaderMaterial({
-        transparent: true,
-        uniforms,
-        vertexShader: `void main(){ gl_Position = vec4(position, 1.0); }`,
-        fragmentShader: `
-          uniform float u_time;
-          uniform vec2 u_res;
-          uniform vec2 u_mouse;
-          uniform vec2 u_vel;
-          void main() {
-            vec2 uv = gl_FragCoord.xy / u_res;
-            float aspect = u_res.x / max(1.0, u_res.y);
-            vec2 p = vec2((uv.x - u_mouse.x) * aspect, uv.y - u_mouse.y);
-            float swirl = sin(p.x * 5.5 + u_time * 1.4) * cos(p.y * 5.5 - u_time * 1.1) * 0.06;
-            vec2 warped = p + vec2(swirl, -swirl) - u_vel * 1.8;
-            float d1 = length(warped);
-            float d2 = length(p + vec2(sin(u_time * 0.7) * 0.12, cos(u_time * 0.6) * 0.12));
-            float g1 = exp(-d1 * d1 * 6.5);
-            float g2 = exp(-d2 * d2 * 3.2);
-            vec3 emerald = vec3(0.20, 0.83, 0.60);
-            vec3 sky = vec3(0.18, 0.62, 0.98);
-            vec3 col = emerald * g1 * 0.55 + sky * g2 * 0.30;
-            float alpha = clamp(g1 * 0.55 + g2 * 0.28, 0.0, 0.65);
-            gl_FragColor = vec4(col, alpha);
-          }
-        `
-      });
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          gl.viewport(0, 0, canvas.width, canvas.height);
+        };
+        resize();
+        window.addEventListener('resize', resize);
 
-      scene.add(new window.THREE.Mesh(new window.THREE.PlaneGeometry(2, 2), material));
+        const startTime = performance.now();
+        function renderWebGL(now) {
+          const prevX = curX, prevY = curY;
+          curX += (targetX - curX) * 0.1;
+          curY += (targetY - curY) * 0.1;
+          velX = velX * 0.84 + (curX - prevX) * 0.7;
+          velY = velY * 0.84 + (curY - prevY) * 0.7;
 
-      window.addEventListener('resize', () => {
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        uniforms.u_res.value.set(window.innerWidth, window.innerHeight);
-      });
-
-      const clock = new window.THREE.Clock();
-      function renderGlow() {
-        const prevX = curX, prevY = curY;
-        curX += (targetX - curX) * 0.1;
-        curY += (targetY - curY) * 0.1;
-        velX = velX * 0.85 + (curX - prevX) * 0.6;
-        velY = velY * 0.85 + (curY - prevY) * 0.6;
-        uniforms.u_time.value = clock.getElapsedTime();
-        uniforms.u_mouse.value.set(curX, curY);
-        uniforms.u_vel.value.set(velX, velY);
-        renderer.render(scene, camera);
-        requestAnimationFrame(renderGlow);
+          gl.uniform1f(uTime, (now - startTime) * 0.001);
+          gl.uniform2f(uRes, canvas.width, canvas.height);
+          gl.uniform2f(uMouse, curX, curY);
+          gl.uniform2f(uVel, velX, velY);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          requestAnimationFrame(renderWebGL);
+        }
+        requestAnimationFrame(renderWebGL);
+        startedWebGL = true;
       }
-      requestAnimationFrame(renderGlow);
-      startedThree = true;
     } catch {
-      startedThree = false;
+      startedWebGL = false;
     }
   }
 
-  if (!startedThree) {
+  if (!startedWebGL) {
     const glow = document.createElement('div');
     glow.className = 'cursor-glow';
     const blobA = document.createElement('div');
