@@ -12,6 +12,50 @@
     High: '#f397a0'
   };
 
+  const I18N = {
+    en: {
+      eyebrow: 'YOUR EVERYDAY CYBER SAFETY COMPANION',
+      heroTitle: 'Pause. Check.<br><span>Stay one step ahead.</span>',
+      heroSub: 'A suspicious message? An unfamiliar link?<br>Spot the warning signs before you click, share or pay.',
+      analyzeBtn: 'Analyze risk',
+      clearBtn: 'Clear'
+    },
+    hi: {
+      eyebrow: 'आपका दैनिक साइबर सुरक्षा साथी',
+      heroTitle: 'रुकें। जांचें।<br><span>एक कदम आगे रहें।</span>',
+      heroSub: 'कोई संदिग्ध संदेश या अनजान लिंक?<br>क्लिक करने, शेयर करने या भुगतान करने से पहले चेतावनी के संकेत पहचानें।',
+      analyzeBtn: 'जोखिम जांचें',
+      clearBtn: 'साफ़ करें'
+    },
+    ta: {
+      eyebrow: 'உங்கள் தினசரி சைபர் பாதுகாப்பு துணை',
+      heroTitle: 'நிறுத்துங்கள். சரிபாருங்கள்.<br><span>ஒரு படி முன்னே இருங்கள்.</span>',
+      heroSub: 'சந்தேகத்திற்கிடமான செய்தி அல்லது புதிய இணைப்பா?<br>கிளிக் செய்வதற்கு முன் எச்சரிக்கை அறிகுறிகளைக் கண்டறியுங்கள்.',
+      analyzeBtn: 'ஆபத்தை சரிபார்',
+      clearBtn: 'அழி'
+    },
+    te: {
+      eyebrow: 'మీ రోజువారీ సైబర్ భద్రతా సహాయకుడు',
+      heroTitle: 'ఆగండి. తనిఖీ చేయండి.<br><span>ఒక అడుగు ముందుండండి.</span>',
+      heroSub: 'అనుమానాస్పద సందేశం లేదా తెలియని లింక్ ఉందా?<br>క్లిక్ చేసే ముందు హెచ్చరిక సంకేతాలను గుర్తించండి.',
+      analyzeBtn: 'ప్రమాదాన్ని తనిఖీ చేయండి',
+      clearBtn: 'క్లియర్'
+    }
+  };
+
+  const langSelect = $('lang-select');
+  if (langSelect) {
+    langSelect.addEventListener('change', () => {
+      const dict = I18N[langSelect.value] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (!dict[key]) return;
+        if (key === 'heroTitle' || key === 'heroSub') el.innerHTML = dict[key];
+        else el.textContent = dict[key];
+      });
+    });
+  }
+
   function elem(tag, text, className) {
     const e = document.createElement(tag);
     if (text !== null && text !== undefined) e.textContent = text;

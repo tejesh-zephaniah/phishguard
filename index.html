@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#09121c">
   <meta name="description" content="Check suspicious messages and links. Understand phishing, digital arrest scams and risky app-installation requests with explainable risk scoring.">
   <title>PhishGuard — Think before you trust.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309121c'/%3E%3Cpath d='M32 10 52 18v18c0 12-9 20-20 24-11-4-20-12-20-24V18Z' fill='%2312393c' stroke='%238bf2cd' stroke-width='3'/%3E%3Cpath d='m23 32 6 6 12-13' stroke='%238bf2cd' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,20 +24,27 @@
       <a href="#real-tests">Test lab</a>
       <a href="#how-it-works">How it works</a>
     </nav>
-    <span class="privacy-pill"><span></span> Private by design</span>
+    <div class="nav-actions">
+      <select id="lang-select" class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+      </select>
+      <span class="privacy-pill"><span></span> Private by design</span>
+    </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> YOUR EVERYDAY CYBER SAFETY COMPANION</div>
-        <h1>Pause. Check.<br><span>Stay one step ahead.</span></h1>
-        <p>A suspicious message? An unfamiliar link?<br>Spot the warning signs before you click, share or pay.</p>
+        <div class="eyebrow"><span class="live-dot"></span> <span data-i18n="eyebrow">YOUR EVERYDAY CYBER SAFETY COMPANION</span></div>
+        <h1 data-i18n="heroTitle">Pause. Check.<br><span>Stay one step ahead.</span></h1>
+        <p data-i18n="heroSub">A suspicious message? An unfamiliar link?<br>Spot the warning signs before you click, share or pay.</p>
         <div class="hero-tags">
           <span>✧ Explainable results</span>
           <span>⌁ No sign-up</span>
           <span>◈ On-device analysis</span>
-          <span>⊕ Hindi &amp; English</span>
         </div>
       </div>
       <div class="shield-scene" aria-hidden="true">
@@ -102,8 +110,8 @@
           </div>
 
           <div class="scan-actions">
-            <button class="primary" type="submit" id="scan-button"><span>Analyze risk</span><span>↗</span></button>
-            <button class="clear" type="button" id="clear-button">Clear</button>
+            <button class="primary" type="submit" id="scan-button"><span data-i18n="analyzeBtn">Analyze risk</span><span>↗</span></button>
+            <button class="clear" type="button" id="clear-button" data-i18n="clearBtn">Clear</button>
           </div>
           <p id="input-help" class="helper">Checks message intent, brand consistency, URL entropy, homoglyphs and app lures. Links are never opened.</p>
         </form>
