@@ -222,19 +222,31 @@ main, footer { max-width: 1180px; margin: auto; padding-left: clamp(16px, 3vw, 3
 
 .glass {
   position: relative;
+  overflow: hidden;
   background: var(--glass);
   border: 1px solid var(--border);
-  border-radius: 26px;
+  border-radius: 28px;
   box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 30px 80px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
     inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(36px) saturate(185%);
-  -webkit-backdrop-filter: blur(36px) saturate(185%);
-  transition: transform 0.45s var(--spring), border-color 0.35s ease, box-shadow 0.45s var(--spring);
+  backdrop-filter: blur(40px) saturate(190%);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+  transition: transform 0.55s var(--spring), border-color 0.35s ease, box-shadow 0.55s var(--spring);
 }
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.11), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.glass:hover::after { opacity: 1; }
 .glass:hover {
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .workspace { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: stretch; }
@@ -684,7 +696,18 @@ footer p, footer > a:last-child { font-size: 10.5px; color: #839ba8; }
 .workspace { animation-delay: 0.08s; }
 .live-dot { animation: pulseGlow 2.8s ease-in-out infinite; }
 .details:not([hidden]), .intent-card:not([hidden]) { animation: fadeUp 0.45s var(--spring); }
-.learn-card:hover { transform: translateY(-6px) scale(1.012); border-color: rgba(139, 242, 205, 0.35); box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(32px) scale(0.965);
+  filter: blur(6px);
+  transition: opacity 0.75s var(--spring), transform 0.75s var(--spring), filter 0.75s var(--spring);
+}
+.reveal-on-scroll.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+.learn-card:hover { transform: translateY(-8px) scale(1.015); border-color: rgba(139, 242, 205, 0.38); box-shadow: 0 36px 90px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
 .primary:active, .clear:active, .case-test:active, .report-button:active { transform: scale(0.97); }
 
 @media (max-width: 1024px) {

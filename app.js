@@ -164,10 +164,25 @@
     }
   }
 
+  function animateScore(target) {
+    const el = $('score');
+    const dial = $('dial');
+    const start = performance.now();
+    const duration = 650;
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(target * eased);
+      el.textContent = val;
+      dial.style.setProperty('--value', val);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   function render(r, rawText) {
     const count = r.rules.filter((x) => x.matched).length;
-    $('score').textContent = r.score;
-    $('dial').style.setProperty('--value', r.score);
+    animateScore(r.score);
     $('dial').style.setProperty('--tone', colors[r.level]);
     $('result-state').textContent = r.level + ' risk';
     $('result-state').style.color = colors[r.level];
@@ -598,4 +613,38 @@
   }
 
   renderHistory();
+
+  // Apple-style cursor-tracking liquid specular sheen on glass cards
+  document.querySelectorAll('.glass').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // Apple-style staggered scroll-reveal transitions
+  const revealTargets = document.querySelectorAll('.learn, .how, .report-strip, .learn-card');
+  revealTargets.forEach((el, idx) => {
+    el.classList.add('reveal-on-scroll');
+    if (el.classList.contains('learn-card')) {
+      el.style.transitionDelay = `${(idx % 3) * 75}ms`;
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+    revealTargets.forEach((el) => io.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('in-view'));
+  }
 })();
